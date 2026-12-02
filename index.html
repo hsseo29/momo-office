@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="모모 비서실" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b111b" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="office-map.png" />
+<link rel="icon" href="office-map.png" />
+<title>모모 비서실</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --card-soft: #f9fafb;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --navy: #0f172a;
+    --navy-text: #ffffff;
+    --mint: #10b981;
+    --mint-bg: #ecfdf5;
+    --mint-text: #059669;
+    --mint-border: #d1fae5;
+    --sky: #0ea5e9;
+    --sky-bg: #e0f2fe;
+    --sky-text: #0369a1;
+    --amber-bg: #fef3c7;
+    --amber-text: #b45309;
+    --tab-bg: #ebeff4;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b111b;
+      --card: #151e2e;
+      --card-soft: #1b2638;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #263248;
+      --navy: #38bdf8;
+      --navy-text: #08101c;
+      --mint: #34d399;
+      --mint-bg: rgba(16, 185, 129, 0.16);
+      --mint-text: #6ee7b7;
+      --mint-border: rgba(16, 185, 129, 0.3);
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.18);
+      --sky-text: #7dd3fc;
+      --amber-bg: rgba(245, 158, 11, 0.18);
+      --amber-text: #fcd34d;
+      --tab-bg: #1b2436;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--navy-text);
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .brand-title { font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--mint-bg);
+    color: var(--mint-text);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--mint-border);
+    flex-shrink: 0;
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mint);
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--tab-bg);
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    gap: 2px;
+  }
+
+  .tab {
+    border: none;
+    background: transparent;
+    padding: 9px 4px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+
+  .tab.active {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .office-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  @media (min-width: 760px) {
+    .office-layout {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+  }
+
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .pill-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--card-soft);
+    padding: 4px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .hero-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .hero-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .chip.dark {
+    background: var(--navy);
+    color: var(--navy-text);
+    border-color: var(--navy);
+  }
+
+  .map-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .map-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card-soft);
+  }
+
+  .map-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(17, 24, 39, 0.88);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    white-space: nowrap;
+    transition: transform .18s ease, background .18s ease;
+  }
+
+  .pin:hover, .pin.selected {
+    background: #0ea5e9;
+    transform: translate(-50%, -54%) scale(1.05);
+  }
+
+  .motion-on .pin {
+    animation: floatPin 3.2s ease-in-out infinite;
+  }
+  .motion-on .pin:nth-child(2n) { animation-delay: .6s; }
+  .motion-on .pin:nth-child(3n) { animation-delay: 1.2s; }
+
+  @keyframes floatPin {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, -56%); }
+  }
+
+  .pin-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    flex-shrink: 0;
+  }
+  .pin-dot.idle { background: #fbbf24; }
+
+  .detail-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .detail-title { font-size: 15px; font-weight: 700; }
+
+  .detail-status {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--sky-bg);
+    color: var(--sky-text);
+    white-space: nowrap;
+  }
+
+  .detail-body {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .section-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 760px) {
+    .section-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 16px;
+  }
+
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .item-name { font-size: 14px; font-weight: 700; }
+
+  .badge-wait {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .badge-run {
+    background: var(--mint-bg);
+    color: var(--mint-text);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .item-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .memo-wrap {
+    max-width: 680px;
+  }
+
+  .memo-box {
+    width: 100%;
+    min-height: 180px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+    resize: vertical;
+    background: var(--card-soft);
+    color: var(--text);
+  }
+
+  .memo-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .memo-btn {
+    border: none;
+    background: var(--navy);
+    color: var(--navy-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .memo-btn.secondary {
+    background: var(--card-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <div class="logo">ㅁ.</div>
+      <div>
+        <div class="brand-title">모모 비서실</div>
+        <div class="brand-sub">전담 비서실 · 정기 업무 8건 가동 중</div>
+      </div>
+    </div>
+    <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="office">오피스</button>
+    <button class="tab" data-tab="meeting">회의실</button>
+    <button class="tab" data-tab="work">작업실</button>
+    <button class="tab" data-tab="status">현황</button>
+    <button class="tab" data-tab="memo">메모</button>
+  </div>
+
+  <!-- 오피스 탭 -->
+  <div id="tab-office" class="office-layout">
+    <div>
+      <div class="hero-card">
+        <span class="pill-label">Workspace</span>
+        <h2 class="hero-title">대표님, 오늘도 비서실 정상 가동 중이에요</h2>
+        <p class="hero-desc">공간이나 담당자를 탭하면 지금 돌아가는 일과 대기 중인 업무를 바로 볼 수 있어요.</p>
+      </div>
+
+      <div class="chips">
+        <button class="chip dark" id="motionToggle">모션 ON</button>
+        <span class="chip">정기 알림 8건</span>
+        <span class="chip">권한 · 매번 허락</span>
+      </div>
+
+      <div class="map-card">
+        <div class="map-wrap motion-on" id="mapWrap">
+          <img src="office-map.png" alt="모모 비서실 오피스" />
+          <button class="pin" style="left: 20%; top: 34%;" data-room="meeting">
+            <span class="pin-dot"></span>대회의실
+          </button>
+          <button class="pin selected" style="left: 53%; top: 41%;" data-room="command">
+            <span class="pin-dot"></span>지휘실
+          </button>
+          <button class="pin" style="left: 38%; top: 60%;" data-room="cleanup">
+            <span class="pin-dot idle"></span>계정정리
+          </button>
+          <button class="pin" style="left: 54%; top: 64%;" data-room="review">
+            <span class="pin-dot idle"></span>후기·적립
+          </button>
+          <button class="pin" style="left: 70%; top: 68%;" data-room="checkin">
+            <span class="pin-dot"></span>알림·모니터링
+          </button>
+          <button class="pin" style="left: 73%; top: 83%;" data-room="lounge">
+            <span class="pin-dot"></span>라운지
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+      <div class="detail-head">
+        <span class="detail-title" id="dTitle">지휘실 · 모모 총괄</span>
+        <span class="detail-status" id="dStatus">가동 중</span>
+      </div>
+      <p class="detail-body" id="dBody">매일 아침 식단·명언(05:30), 아침 뉴스(07:50), 동네 소식(08:00), 매시간 이슈·특종, 관심 소식 알림까지 총 8개 예약 업무를 챙기고 있어요.</p>
+    </div>
+  </div>
+
+  <!-- 회의실 탭 -->
+  <div id="tab-meeting" class="hidden section-list">
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">📋 대기 중인 계정 연결</span><span class="badge-wait">확인 대기</span></div>
+      <p class="item-desc">메일 계정 연결과 통신비·고객 혜택 조회는 편하실 때 연결해 주시면 바로 이어가요.</p>
+    </div>
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">🏥 건강 관리 메모</span><span class="badge-wait">전화 대기</span></div>
+      <p class="item-desc">건강 검진·검사 일정이 필요하면 말씀해 주시면 확인해서 챙겨드려요.</p>
+    </div>
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">🛡️ 권한 기준</span><span class="badge-run">매번 허락</span></div>
+      <p class="item-desc">요청하신 일만 진행하고, 외부 연락·결제·로그인 전에는 항상 먼저 확인받고 움직여요.</p>
+    </div>
+  </div>
+
+  <!-- 작업실 탭 -->
+  <div id="tab-work" class="hidden section-list">
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">🥗 매일 식단 · ✨ 명언</span><span class="badge-run">매일 05:30</span></div>
+      <p class="item-desc">건강하게 챙긴 하루 세 끼 식단과 아침 명언·좋은 글귀를 매일 새벽 5시 30분에 보내드려요.</p>
+    </div>
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">📰 뉴스 · 🏘️ 동네 소식</span><span class="badge-run">07:50 · 08:00</span></div>
+      <p class="item-desc">경제·정치·연예·스포츠 브리핑과 우리 동네 소식, 오늘 날씨를 아침마다 챙겨요.</p>
+    </div>
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">🚨 매시간 이슈 · ⚾ 관심 소식 알림</span><span class="badge-run">매시간</span></div>
+      <p class="item-desc">새 주요 속보와 관심 있는 스포츠 소식을 매시간 살펴보고 들어오면 바로 알려드려요.</p>
+    </div>
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">🍺 주말 안주 · 🎉 퀴즈 발표</span><span class="badge-run">예약 중</span></div>
+      <p class="item-desc">금·토 저녁 안주 추천과 이벤트 당첨 발표 확인 일정이 잡혀 있어요.</p>
+    </div>
+  </div>
+
+  <!-- 현황 탭 -->
+  <div id="tab-status" class="hidden section-list">
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">⚡ 모모 본부 가동 현황</span><span class="badge-run">LIVE</span></div>
+      <p class="item-desc">정기 알림·모니터링 8건이 가동 중이에요. 최근 사진 변환·영상 작업도 완료했어요.</p>
+    </div>
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">🧹 계정정리 · 후기·출석</span><span class="badge-wait">메일 대기</span></div>
+      <p class="item-desc">메일 연결이나 쇼핑몰 로그인을 열어 주시면 안 쓰는 사이트 탈퇴와 후기 적립을 시작해요.</p>
+    </div>
+  </div>
+
+  <!-- 메모 탭 -->
+  <div id="tab-memo" class="hidden memo-wrap">
+    <div class="item-card">
+      <div class="item-top"><span class="item-name">📝 대표님 메모장</span><span class="badge-run" id="memoSaved">자동 저장</span></div>
+      <textarea class="memo-box" id="memoBox" placeholder="모모에게 맡길 일이나 아이디어를 적어두세요..."></textarea>
+      <div class="memo-actions">
+        <button class="memo-btn" id="saveMemoBtn" type="button">메모 저장하기</button>
+        <button class="memo-btn secondary" id="copyMemoBtn" type="button">메모 복사하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const rooms = {
+    meeting: {
+      title: "대회의실 · 브리핑",
+      status: "대기 2건",
+      body: "메일·통신 계정 연결과 건강 검사 일정 문의가 다음 안건으로 열려 있어요."
+    },
+    command: {
+      title: "지휘실 · 모모 총괄",
+      status: "가동 중",
+      body: "매일 아침 식단·명언(05:30), 아침 뉴스(07:50), 동네 소식(08:00), 매시간 이슈·특종, 관심 소식 알림까지 총 8개 예약 업무를 챙기고 있어요."
+    },
+    cleanup: {
+      title: "계정정리 파트 · 토끼 담당",
+      status: "연결 대기",
+      body: "안 쓰는 사이트와 휴면 계정을 찾아 탈퇴까지 정리하는 파트예요. 메일 연결이 끝나면 바로 스캔을 시작해요."
+    },
+    review: {
+      title: "후기·적립 파트 · 곰돌이 담당",
+      status: "로그인 대기",
+      body: "미작성 구매 후기를 찾아 포인트를 챙겨드리는 파트예요. 쇼핑몰 연결 후 시작해요."
+    },
+    checkin: {
+      title: "알림·모니터링 파트 · 고양이 담당",
+      status: "가동 중",
+      body: "24시간 매시간 이슈·특종과 관심 소식 알림, 이벤트 당첨 발표를 놓치지 않고 감시하고 있어요."
+    },
+    lounge: {
+      title: "라운지 · 휴식 공간",
+      status: "열려 있음",
+      body: "금·토 저녁 안주 추천이나 사진 변환처럼 가볍게 즐길 수 있는 일도 언제든 맡겨 주세요!"
+    }
+  };
+
+  function setTab(target) {
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
+    ["office", "meeting", "work", "status", "memo"].forEach(id => {
+      document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+    });
+    sessionStorage.setItem("momo_office_tab", target);
+  }
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+  });
+
+  const savedTab = sessionStorage.getItem("momo_office_tab");
+  if (savedTab && document.getElementById("tab-" + savedTab)) {
+    setTab(savedTab);
+  }
+
+  document.querySelectorAll(".pin").forEach(pin => {
+    pin.addEventListener("click", () => {
+      document.querySelectorAll(".pin").forEach(p => p.classList.remove("selected"));
+      pin.classList.add("selected");
+      const info = rooms[pin.dataset.room];
+      document.getElementById("dTitle").textContent = info.title;
+      document.getElementById("dStatus").textContent = info.status;
+      document.getElementById("dBody").textContent = info.body;
+    });
+  });
+
+  const motionBtn = document.getElementById("motionToggle");
+  const mapWrap = document.getElementById("mapWrap");
+  const savedMotion = localStorage.getItem("momo_office_motion");
+  if (savedMotion === "off") {
+    mapWrap.classList.remove("motion-on");
+    motionBtn.textContent = "모션 OFF";
+    motionBtn.classList.remove("dark");
+  }
+
+  motionBtn.addEventListener("click", () => {
+    const on = mapWrap.classList.toggle("motion-on");
+    motionBtn.textContent = on ? "모션 ON" : "모션 OFF";
+    motionBtn.classList.toggle("dark", on);
+    localStorage.setItem("momo_office_motion", on ? "on" : "off");
+  });
+
+  const memoBox = document.getElementById("memoBox");
+  const savedBadge = document.getElementById("memoSaved");
+  const defaultMemo = "- 안 쓰는 사이트 탈퇴하기\n- 구매 후기·포인트 챙기기\n- 건강 검진 일정 확인하기";
+  const existingMemo = localStorage.getItem("momo_office_memo");
+  memoBox.value = existingMemo !== null ? existingMemo : defaultMemo;
+
+  let saveTimer = null;
+  function saveMemo(showBadge) {
+    localStorage.setItem("momo_office_memo", memoBox.value);
+    if (showBadge) {
+      savedBadge.textContent = "저장됨!";
+      setTimeout(() => { savedBadge.textContent = "자동 저장"; }, 1500);
+    }
+  }
+
+  memoBox.addEventListener("input", () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveMemo(true), 400);
+  });
+
+  document.getElementById("saveMemoBtn").addEventListener("click", () => saveMemo(true));
+
+  // 웹 배포본: 앱(prompt:) 대신 메모를 클립보드로 복사
+  const copyBtn = document.getElementById("copyMemoBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(memoBox.value);
+      } catch (e) {
+        memoBox.select();
+        try { document.execCommand("copy"); } catch (e2) {}
+        window.getSelection && window.getSelection().removeAllRanges();
+      }
+      copyBtn.textContent = "복사됨!";
+      setTimeout(() => { copyBtn.textContent = "메모 복사하기"; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
