@@ -188,9 +188,25 @@
   }
 
   .momo-float {
-    animation: momoBob 2.8s ease-in-out infinite;
+    animation: momoBob 2.6s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: center;
+    cursor: pointer;
+  }
+
+  .momo-float:active {
+    transform: scale(1.08) translateY(-4px);
+  }
+
+  .momo-eye-blink {
+    animation: momoBlink 4.2s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @keyframes momoBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.12); }
   }
 
   @keyframes momoBob {
@@ -501,15 +517,31 @@
           <rect x="342" y="182" width="12" height="8" fill="#fb7185"/>
           <ellipse cx="348" cy="182" rx="6" ry="3.5" fill="#78350f"/>
 
-          <g class="momo-float">
-            <rect x="296" y="128" width="38" height="36" rx="9" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
-            <rect x="307" y="139" width="16" height="14" rx="3" fill="#e0f2fe"/>
-            <circle cx="306" cy="135" r="2.3" fill="#0f172a"/>
-            <circle cx="324" cy="135" r="2.3" fill="#0f172a"/>
-            <ellipse cx="302" cy="140" rx="3" ry="1.8" fill="#fda4af"/>
-            <ellipse cx="328" cy="140" rx="3" ry="1.8" fill="#fda4af"/>
-            <rect x="282" y="103" width="66" height="19" rx="9.5" fill="#0f172a"/>
-            <text x="315" y="116" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">모모 열일 중!</text>
+          <g class="momo-float" id="momoMascot" tabindex="0">
+            <ellipse cx="315" cy="171" rx="19" ry="5.5" fill="rgba(15,23,42,0.16)"/>
+            <path d="M291,142 C291,120 339,120 339,142" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="287" y="137" width="6" height="12" rx="3" fill="#f43f5e"/>
+            <rect x="337" y="137" width="6" height="12" rx="3" fill="#f43f5e"/>
+            <path d="M290,147 Q292,157 302,158" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="303" cy="158" r="2.5" fill="#fbbf24"/>
+            <rect x="292" y="126" width="46" height="44" rx="15" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+            <path d="M300,132 Q315,129 330,132" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+            <rect x="303" y="137" width="24" height="21" rx="7" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"/>
+            <g class="momo-eye-blink">
+              <circle cx="309.5" cy="145.5" r="3.1" fill="#0f172a"/>
+              <circle cx="308.5" cy="144.3" r="1.1" fill="#ffffff"/>
+              <circle cx="320.5" cy="145.5" r="3.1" fill="#0f172a"/>
+              <circle cx="319.5" cy="144.3" r="1.1" fill="#ffffff"/>
+            </g>
+            <ellipse cx="304.5" cy="150.5" rx="3.2" ry="2" fill="#fda4af"/>
+            <ellipse cx="325.5" cy="150.5" rx="3.2" ry="2" fill="#fda4af"/>
+            <path d="M311.5,151 Q313.2,154 315,151.8 Q316.8,154 318.5,151" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="290" cy="154" rx="5" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            <ellipse cx="340" cy="152" rx="5" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2" transform="rotate(-25 340 152)"/>
+            <polygon points="315,161 312,167 315,171 318,167" fill="#fbbf24" stroke="#d97706" stroke-width="1"/>
+            <rect x="278" y="96" width="74" height="21" rx="10.5" fill="#0f172a"/>
+            <polygon points="311,117 315,123 319,117" fill="#0f172a"/>
+            <text id="momoSpeech" x="315" y="110" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">모모 열일 중! ✨</text>
           </g>
         </g>
 
@@ -924,6 +956,22 @@
   document.getElementById("zoneGoBtn").addEventListener("click", () => {
     setTab(zoneInfo[currentZone].tab);
   });
+
+  const momoLines = [
+    "모모 열일 중! ✨",
+    "오늘도 화이팅! 💙",
+    "일정 딱 챙겼어요!",
+    "비 오니 우산 챙기세요 ☔",
+    "필요한 일 말씀해요!"
+  ];
+  let momoIdx = 0;
+  const momoMascot = document.getElementById("momoMascot");
+  if (momoMascot) {
+    momoMascot.addEventListener("click", () => {
+      momoIdx = (momoIdx + 1) % momoLines.length;
+      document.getElementById("momoSpeech").textContent = momoLines[momoIdx];
+    });
+  }
 
   const savedTab = sessionStorage.getItem("momo_office_tab");
   if (savedTab && document.getElementById("tab-" + savedTab)) {
