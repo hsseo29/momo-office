@@ -744,6 +744,7 @@
       <button class="tab" data-tab="deadline">마감</button>
       <button class="tab" data-tab="interest">관심·메모</button>
       <button class="tab" data-tab="paper">📰 지면신문</button>
+      <button class="tab" data-tab="sns">📱 스레드·인스타</button>
     </div>
   </div>
 
@@ -1151,6 +1152,76 @@
       </div>
     </div>
   </div>
+
+  <!-- TAB: SNS (THREADS & INSTAGRAM) -->
+  <div id="tab-sns" class="grid-2 hidden">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📱 스레드 · 인스타그램 바로가기</div>
+        <span class="badge b-violet">SNS</span>
+      </div>
+      <div class="row-list">
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://www.threads.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">Threads (스레드) 열기 ↗</a></div>
+            <div class="row-desc">실시간 대화·짧은 글 피드 바로 보기</div>
+          </div>
+          <span class="dday">Threads</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">Instagram (인스타그램) 열기 ↗</a></div>
+            <div class="row-desc">사진·릴스·팔로우 피드 바로 보기</div>
+          </div>
+          <span class="dday">Insta</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://www.threads.com/@dogcare0615" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">스레드 인기 공감 계정 (@dogcare0615) ↗</a></div>
+            <div class="row-desc">생활 공감·유머 글로 조회수 높은 스레드 채널</div>
+          </div>
+          <span class="dday">화제</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://www.instagram.com/daisolife/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">인스타 인기 게시물 (@daisolife) ↗</a></div>
+            <div class="row-desc">오늘(12/8) 인스타 반응 상위 생활·신상 소식</div>
+          </div>
+          <span class="dday">인기</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🔥 오늘의 SNS · 온라인 화제</div>
+        <span class="badge b-sky">12/8 화</span>
+      </div>
+      <div class="row-list">
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">구글·SNS 급상승 키워드</div>
+            <div class="row-desc">'나는 솔로 16기 영자', '성유리 스타일링', '서울 집값 95주 만에 하락', '금융자산 10억 부자 50만 명 돌파'</div>
+          </div>
+          <span class="dday">트렌드</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">스레드 · 커뮤니티 공감 톡</div>
+            <div class="row-desc">"할인하면 사야 돼 병", "카톡 프사·SNS 피로감", "삼성전자 사내식당 복지 화제"</div>
+          </div>
+          <span class="dday">공감</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">💡 계정 연동 안내</div>
+            <div class="row-desc">스레드·인스타는 자동 계정 연동이 지원되지 않아 바로가기 링크로 모았고, 원하는 계정을 알려주시면 여기 고정해 드려요.</div>
+          </div>
+          <span class="dday">안내</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1177,7 +1248,7 @@
 
   function setTab(target) {
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
-    ["all", "schedule", "parcel", "deadline", "interest", "paper"].forEach(id => {
+    ["all", "schedule", "parcel", "deadline", "interest", "paper", "sns"].forEach(id => {
       document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
     });
     sessionStorage.setItem("momo_office_tab", target);
