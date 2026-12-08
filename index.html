@@ -743,6 +743,7 @@
       <button class="tab" data-tab="parcel">택배</button>
       <button class="tab" data-tab="deadline">마감</button>
       <button class="tab" data-tab="interest">관심·메모</button>
+      <button class="tab" data-tab="paper">📰 지면신문</button>
     </div>
   </div>
 
@@ -1038,6 +1039,118 @@
       <button class="btn-save" id="saveMemoBtn" type="button">브라우저에 메모 저장</button>
     </div>
   </div>
+
+  <!-- TAB: PAPER -->
+  <div id="tab-paper" class="grid-2 hidden">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📰 오늘의 조간 1면 톱기사</div>
+        <span class="badge b-sky">12/8 화</span>
+      </div>
+      <div class="row-list">
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">조선일보</div>
+            <div class="row-desc">해킹 한 번에… 제조업 '셧다운 공포'</div>
+          </div>
+          <span class="dday">조간</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">중앙일보</div>
+            <div class="row-desc">대해킹 시대, LG엔솔도 멈췄다</div>
+          </div>
+          <span class="dday">조간</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">동아일보</div>
+            <div class="row-desc">사이버 테러, 대기업 공장까지 멈춰세웠다</div>
+          </div>
+          <span class="dday">조간</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">매일경제 · 한국경제</div>
+            <div class="row-desc">사이버 테러에… LG엔솔 全공장 멈췄다 / 사이버 공격 한방에 멈춘 '배터리 심장'</div>
+          </div>
+          <span class="dday">경제</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">한겨레 · 경향신문</div>
+            <div class="row-desc">국가핵심기술 기업도 사이버 공격에 올스톱 / 한준호 논란 뒤엔 '학벌통' 앓는 사회</div>
+          </div>
+          <span class="dday">조간</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name">매일신문</div>
+            <div class="row-desc">LG엔솔도 뚫렸다, K-산업 '해킹 공포'</div>
+          </div>
+          <span class="dday">지역</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🗞️ 신문사 지면보기 바로가기</div>
+        <span class="badge b-mint">공식 링크</span>
+      </div>
+      <div class="row-list">
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://srchdb1.chosun.com/pdf/i_service/pdf_SearchList_s.jsp" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">조선일보 지면보기 ↗</a></div>
+            <div class="row-desc">당일 신문 새벽 2:30 이후 열람 · PDF 유료(독자 무료), 기사 본문 무료</div>
+          </div>
+          <span class="dday">PDF</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://www.joongang.co.kr/replica/guides" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">중앙일보 지면보기 ↗</a></div>
+            <div class="row-desc">PC·태블릿·모바일 종이신문 그대로 보기(회원 전용)</div>
+          </div>
+          <span class="dday">뷰어</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://www.donga.com/news/Pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">동아일보 지면보기 ↗</a></div>
+            <div class="row-desc">지면별 PDF 보기(유료 서비스)</div>
+          </div>
+          <span class="dday">PDF</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://pdf.hankyung.com/apps/newspaper.index" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">한국경제 지면보기 ↗</a></div>
+            <div class="row-desc">A·B·C섹션 면별 주요 기사 및 지면 보기</div>
+          </div>
+          <span class="dday">경제</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="http://epaper.mk.co.kr/PaperList.aspx" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">매일경제 지면보기 ↗</a></div>
+            <div class="row-desc">면별 목차 무료 확인 · 지면 뷰어 유료</div>
+          </div>
+          <span class="dday">경제</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="http://pdf.hani.co.kr/PaperList.aspx" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">한겨레 지면보기 ↗</a></div>
+            <div class="row-desc">한겨레 지면뷰어(구독 결제 후 이용)</div>
+          </div>
+          <span class="dday">PDF</span>
+        </div>
+        <div class="row-item">
+          <div class="row-main">
+            <div class="row-name"><a href="https://www.yna.co.kr/view/AKR20261208018200011" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">연합뉴스 전국 조간 톱뉴스 ↗</a> · <a href="https://www.yna.co.kr/view/AKR20261208018500011" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">사설 모음 ↗</a></div>
+            <div class="row-desc">매일 아침 전국 주요 신문 1면 톱기사·사설 한눈에 보기(무료)</div>
+          </div>
+          <span class="dday done">무료</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1064,7 +1177,7 @@
 
   function setTab(target) {
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
-    ["all", "schedule", "parcel", "deadline", "interest"].forEach(id => {
+    ["all", "schedule", "parcel", "deadline", "interest", "paper"].forEach(id => {
       document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
     });
     sessionStorage.setItem("momo_office_tab", target);
