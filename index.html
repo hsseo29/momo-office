@@ -214,6 +214,58 @@
     50% { transform: translateY(-4px); }
   }
 
+  .pet-cat {
+    animation: catBreath 3.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    cursor: pointer;
+  }
+  .cat-tail {
+    animation: catTailSway 2.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: bottom left;
+  }
+  .pet-dog {
+    animation: dogHop 1.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    cursor: pointer;
+  }
+  .dog-tail {
+    animation: dogTailWag 0.55s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: bottom left;
+  }
+  .dog-ear {
+    animation: dogEarWiggle 2.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: top center;
+  }
+
+  @keyframes catBreath {
+    0%, 100% { transform: scaleY(1) translateY(0); }
+    50% { transform: scaleY(1.04) translateY(-1px); }
+  }
+  @keyframes catTailSway {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(14deg); }
+  }
+  @keyframes dogHop {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-3px); }
+    65% { transform: translateY(0); }
+    80% { transform: translateY(-1.5px); }
+  }
+  @keyframes dogTailWag {
+    0%, 100% { transform: rotate(-14deg); }
+    50% { transform: rotate(18deg); }
+  }
+  @keyframes dogEarWiggle {
+    0%, 82%, 100% { transform: rotate(0deg); }
+    88% { transform: rotate(8deg); }
+    94% { transform: rotate(-5deg); }
+  }
+
   .zone-banner {
     margin-top: 10px;
     padding: 10px 12px;
@@ -588,6 +640,66 @@
           <ellipse cx="437" cy="214" rx="10" ry="6" fill="#15803d"/>
           <ellipse cx="451" cy="208" rx="11" ry="6.5" fill="#16a34a"/>
           <ellipse cx="445" cy="201" rx="9" ry="5.5" fill="#22c55e"/>
+        </g>
+
+        <g class="pet-cat" id="petCat" tabindex="0">
+          <ellipse cx="242" cy="264" rx="16" ry="5" fill="rgba(69,39,15,0.2)"/>
+          <path class="cat-tail" d="M227,257 Q212,248 216,232 Q218,225 223,228" fill="none" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/>
+          <ellipse cx="242" cy="253" rx="14" ry="11" fill="#fbbf24" stroke="#d97706" stroke-width="1.6"/>
+          <path d="M236,245 Q242,248 248,245" fill="none" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="246" cy="238" r="11" fill="#fbbf24" stroke="#d97706" stroke-width="1.6"/>
+          <polygon points="236,232 238,221 244,228" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          <polygon points="248,228 254,221 256,232" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          <polygon points="238,230 239,224 242,228" fill="#fda4af"/>
+          <polygon points="250,228 253,224 254,230" fill="#fda4af"/>
+          <line x1="246" y1="229" x2="246" y2="233" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="243" y1="230" x2="244" y2="233" stroke="#b45309" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="249" y1="230" x2="248" y2="233" stroke="#b45309" stroke-width="1.2" stroke-linecap="round"/>
+          <g class="momo-eye-blink">
+            <circle cx="242" cy="237" r="1.8" fill="#0f172a"/>
+            <circle cx="250" cy="237" r="1.8" fill="#0f172a"/>
+          </g>
+          <polygon points="245,240 247,240 246,241.5" fill="#f43f5e"/>
+          <path d="M243.5,242.5 Q245,244 246,242.5 Q247,244 248.5,242.5" fill="none" stroke="#78350f" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="237" y1="239" x2="231" y2="238" stroke="#92400e" stroke-width="0.9"/>
+          <line x1="237" y1="241" x2="231" y2="242" stroke="#92400e" stroke-width="0.9"/>
+          <line x1="255" y1="239" x2="261" y2="238" stroke="#92400e" stroke-width="0.9"/>
+          <line x1="255" y1="241" x2="261" y2="242" stroke="#92400e" stroke-width="0.9"/>
+          <ellipse cx="239" cy="262" rx="3.5" ry="2.2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <ellipse cx="248" cy="262" rx="3.5" ry="2.2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <g id="catBubble" opacity="0.95">
+            <rect x="220" y="203" width="48" height="16" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+            <text id="catSpeech" x="244" y="214" fill="#92400e" font-size="9" font-weight="700" text-anchor="middle">야옹~ 🐾</text>
+          </g>
+        </g>
+
+        <g class="pet-dog" id="petDog" tabindex="0">
+          <ellipse cx="390" cy="264" rx="16" ry="5" fill="rgba(69,39,15,0.2)"/>
+          <path class="dog-tail" d="M403,254 Q416,245 413,233" fill="none" stroke="#fef3c7" stroke-width="5.5" stroke-linecap="round"/>
+          <path class="dog-tail" d="M403,254 Q416,245 413,233" fill="none" stroke="#d97706" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+          <ellipse cx="390" cy="252" rx="14" ry="11.5" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+          <path d="M379,244 Q388,248 397,244" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="388" cy="248" r="2.6" fill="#fbbf24" stroke="#b45309" stroke-width="0.9"/>
+          <circle cx="386" cy="235" r="11.5" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+          <g class="dog-ear">
+            <ellipse cx="376" cy="230" rx="4" ry="7" fill="#fde68a" stroke="#b45309" stroke-width="1.4" transform="rotate(-18 376 230)"/>
+            <ellipse cx="396" cy="230" rx="4" ry="7" fill="#fde68a" stroke="#b45309" stroke-width="1.4" transform="rotate(18 396 230)"/>
+          </g>
+          <g class="momo-eye-blink">
+            <circle cx="382" cy="234" r="2" fill="#0f172a"/>
+            <circle cx="381.4" cy="233.3" r="0.7" fill="#ffffff"/>
+            <circle cx="390" cy="234" r="2" fill="#0f172a"/>
+            <circle cx="389.4" cy="233.3" r="0.7" fill="#ffffff"/>
+          </g>
+          <ellipse cx="386" cy="237.5" rx="2.4" ry="1.7" fill="#0f172a"/>
+          <path d="M383.5,240 Q386,242 388.5,240" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round"/>
+          <ellipse cx="386" cy="242.5" rx="2" ry="2.6" fill="#fb7185"/>
+          <ellipse cx="382" cy="262" rx="3.6" ry="2.3" fill="#fef3c7" stroke="#b45309" stroke-width="1.1"/>
+          <ellipse cx="392" cy="262" rx="3.6" ry="2.3" fill="#fef3c7" stroke="#b45309" stroke-width="1.1"/>
+          <g id="dogBubble" opacity="0.95">
+            <rect x="364" y="200" width="48" height="16" rx="8" fill="#fff1f2" stroke="#fb7185" stroke-width="1.2"/>
+            <text id="dogSpeech" x="388" y="211" fill="#be123c" font-size="9" font-weight="700" text-anchor="middle">멍멍! 🦴</text>
+          </g>
         </g>
       </svg>
     </div>
@@ -993,6 +1105,26 @@
     momoMascot.addEventListener("click", () => {
       momoIdx = (momoIdx + 1) % momoLines.length;
       document.getElementById("momoSpeech").textContent = momoLines[momoIdx];
+    });
+  }
+
+  const catLines = ["야옹~ 🐾", "골골골~ 💤", "온돌 따뜻해 ☀️", "생선 있나요? 🐟"];
+  let catIdx = 0;
+  const petCat = document.getElementById("petCat");
+  if (petCat) {
+    petCat.addEventListener("click", () => {
+      catIdx = (catIdx + 1) % catLines.length;
+      document.getElementById("catSpeech").textContent = catLines[catIdx];
+    });
+  }
+
+  const dogLines = ["멍멍! 🦴", "놀자~! 🐾", "꼬리 살랑~ ✨", "산책 가요! 🌳"];
+  let dogIdx = 0;
+  const petDog = document.getElementById("petDog");
+  if (petDog) {
+    petDog.addEventListener("click", () => {
+      dogIdx = (dogIdx + 1) % dogLines.length;
+      document.getElementById("dogSpeech").textContent = dogLines[dogIdx];
     });
   }
 
