@@ -425,146 +425,169 @@
     <div class="live-pill"><span class="live-dot"></span>8건 가동 중</div>
   </div>
 
-  <!-- Isometric Room Illustration (SVG) -->
+  <!-- Isometric Hanok Room Illustration (SVG) -->
   <div class="room-stage">
     <div class="room-top">
-      <span class="room-caption">🏠 모모의 이소메트릭 비서실</span>
-      <span class="room-hint">방 안 소품을 눌러 바로 확인해 보세요</span>
+      <span class="room-caption">🏯 모모의 한옥 비서실</span>
+      <span class="room-hint">한옥 소품을 눌러 바로 확인해 보세요</span>
     </div>
     <div class="svg-wrap">
-      <svg class="iso-svg" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="모모의 귀여운 아이소메트릭 방 일러스트">
+      <svg class="iso-svg" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="모모의 아늑한 한옥 비서실 일러스트">
         <defs>
-          <linearGradient id="wallLeft" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff8eb"/>
-            <stop offset="100%" stop-color="#f3e9d2"/>
+          <linearGradient id="hanjiLeft" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf8ee"/>
+            <stop offset="100%" stop-color="#f2e6cf"/>
           </linearGradient>
-          <linearGradient id="wallRight" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f7efe0"/>
-            <stop offset="100%" stop-color="#eadcc3"/>
+          <linearGradient id="hanjiRight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8efe0"/>
+            <stop offset="100%" stop-color="#e8d8bc"/>
           </linearGradient>
-          <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#e5c89f"/>
-            <stop offset="100%" stop-color="#d4b082"/>
+          <linearGradient id="maruGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d8a972"/>
+            <stop offset="100%" stop-color="#b98349"/>
           </linearGradient>
-          <linearGradient id="skyWin" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#93c5fd"/>
-            <stop offset="100%" stop-color="#e0f2fe"/>
+          <linearGradient id="changhoGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fefce8"/>
+            <stop offset="100%" stop-color="#fde68a"/>
           </linearGradient>
         </defs>
 
-        <polygon points="320,318 92,208 320,98 548,208" fill="rgba(0,0,0,0.08)"/>
-        <polygon points="104,196 320,90 320,20 104,126" fill="url(#wallLeft)" stroke="#d9cbb3" stroke-width="2"/>
-        <polygon points="320,90 536,196 536,126 320,20" fill="url(#wallRight)" stroke="#d9cbb3" stroke-width="2"/>
-        <polygon points="320,302 104,196 320,90 536,196" fill="url(#floorGrad)" stroke="#c29b6b" stroke-width="2"/>
-        <line x1="158" y1="222" x2="374" y2="116" stroke="#c8a273" stroke-width="1" opacity="0.6"/>
-        <line x1="212" y1="249" x2="428" y2="143" stroke="#c8a273" stroke-width="1" opacity="0.6"/>
-        <line x1="266" y1="275" x2="482" y2="169" stroke="#c8a273" stroke-width="1" opacity="0.6"/>
+        <polygon points="320,318 92,208 320,98 548,208" fill="rgba(69,39,15,0.12)"/>
+        <polygon points="104,196 320,90 320,20 104,126" fill="url(#hanjiLeft)" stroke="#7c4a21" stroke-width="2.5"/>
+        <polygon points="320,90 536,196 536,126 320,20" fill="url(#hanjiRight)" stroke="#7c4a21" stroke-width="2.5"/>
+        <polygon points="100,128 320,18 320,28 100,138" fill="#6b3e1b"/>
+        <polygon points="320,18 540,128 540,138 320,28" fill="#5a3214"/>
+        <rect x="315" y="20" width="10" height="72" fill="#6b3e1b"/>
+        <rect x="100" y="126" width="9" height="72" fill="#7c4a21"/>
+        <rect x="531" y="126" width="9" height="72" fill="#5a3214"/>
+        <polygon points="104,196 320,90 320,82 104,188" fill="#854d27"/>
+        <polygon points="320,90 536,196 536,188 320,82" fill="#713f1c"/>
 
-        <polygon points="320,264 218,214 320,164 422,214" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
-        <polygon points="320,250 246,214 320,178 394,214" fill="#fde68a" opacity="0.7"/>
+        <polygon points="320,302 104,196 320,90 536,196" fill="url(#maruGrad)" stroke="#7c4a21" stroke-width="2.5"/>
+        <line x1="158" y1="222" x2="374" y2="116" stroke="#925e2c" stroke-width="1.2" opacity="0.65"/>
+        <line x1="212" y1="249" x2="428" y2="143" stroke="#925e2c" stroke-width="1.2" opacity="0.65"/>
+        <line x1="266" y1="275" x2="482" y2="169" stroke="#925e2c" stroke-width="1.2" opacity="0.65"/>
+        <line x1="160" y1="168" x2="376" y2="274" stroke="#925e2c" stroke-width="1" opacity="0.35"/>
+        <line x1="214" y1="142" x2="430" y2="248" stroke="#925e2c" stroke-width="1" opacity="0.35"/>
+
+        <polygon points="320,268 214,216 320,164 426,216" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <polygon points="320,256 238,216 320,176 402,216" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
+        <polygon points="320,242 266,216 320,190 374,216" fill="#fef9c3" opacity="0.85"/>
 
         <g>
-          <polygon points="145,152 215,118 215,68 145,102" fill="url(#skyWin)" stroke="#8b5e3c" stroke-width="3"/>
-          <line x1="180" y1="85" x2="180" y2="135" stroke="#8b5e3c" stroke-width="2.5"/>
-          <line x1="145" y1="127" x2="215" y2="93" stroke="#8b5e3c" stroke-width="2.5"/>
-          <circle cx="164" cy="108" r="3" fill="#ffffff" opacity="0.85"/>
-          <circle cx="195" cy="90" r="2.2" fill="#ffffff" opacity="0.85"/>
-          <circle cx="200" cy="112" r="2.5" fill="#ffffff" opacity="0.85"/>
+          <polygon points="134,162 218,121 218,64 134,105" fill="url(#changhoGlow)" stroke="#6b3e1b" stroke-width="3.5"/>
+          <path d="M162,146 Q165,118 160,96" fill="none" stroke="#84cc16" stroke-width="2" opacity="0.35"/>
+          <path d="M160,115 Q172,108 176,112" fill="none" stroke="#84cc16" stroke-width="1.8" opacity="0.35"/>
+          <path d="M192,131 Q194,104 190,82" fill="none" stroke="#84cc16" stroke-width="2" opacity="0.35"/>
+          <line x1="162" y1="91" x2="162" y2="148" stroke="#7c4a21" stroke-width="2"/>
+          <line x1="190" y1="77" x2="190" y2="134" stroke="#7c4a21" stroke-width="2"/>
+          <line x1="134" y1="124" x2="218" y2="83" stroke="#7c4a21" stroke-width="1.8"/>
+          <line x1="134" y1="143" x2="218" y2="102" stroke="#7c4a21" stroke-width="1.8"/>
         </g>
 
-        <!-- ZONE 1: Wall Calendar (일정) -->
         <g class="iso-hotspot active-zone" data-zone="schedule" tabindex="0">
-          <polygon points="242,110 296,84 296,42 242,68" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
-          <polygon points="242,78 296,52 296,42 242,68" fill="#0284c7"/>
-          <circle cx="260" cy="86" r="3.5" fill="#f43f5e"/>
-          <circle cx="278" cy="78" r="3.5" fill="#10b981"/>
-          <rect x="234" y="24" width="52" height="18" rx="9" fill="#0284c7"/>
-          <text x="260" y="36" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">📅 일정</text>
+          <polygon points="244,114 294,89 294,40 244,65" fill="#fffdf7" stroke="#0284c7" stroke-width="2.2"/>
+          <line x1="241" y1="66" x2="297" y2="39" stroke="#6b3e1b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="241" y1="115" x2="297" y2="88" stroke="#6b3e1b" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="244,75 294,50 294,42 244,67" fill="#0284c7"/>
+          <circle cx="261" cy="88" r="3.5" fill="#e11d48"/>
+          <circle cx="277" cy="80" r="3.5" fill="#059669"/>
+          <rect x="234" y="20" width="52" height="18" rx="9" fill="#0284c7"/>
+          <text x="260" y="32" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">📅 일정</text>
         </g>
 
-        <!-- ZONE 2: Deadline Board (마감) -->
         <g class="iso-hotspot" data-zone="deadline" tabindex="0">
-          <polygon points="354,84 422,117 422,68 354,35" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
-          <line x1="364" y1="54" x2="410" y2="76" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
-          <line x1="364" y1="68" x2="402" y2="86" stroke="#fdba74" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="378" cy="92" r="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
-          <line x1="378" y1="92" x2="378" y2="86" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
-          <line x1="378" y1="92" x2="383" y2="94" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
-          <rect x="372" y="18" width="58" height="18" rx="9" fill="#ea580c"/>
-          <text x="401" y="30" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">⏰ 마감</text>
+          <polygon points="350,83 422,118 422,68 350,33" fill="#7c4a21" stroke="#451a03" stroke-width="2.5"/>
+          <polygon points="356,80 416,109 416,71 356,42" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+          <line x1="364" y1="56" x2="408" y2="77" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+          <line x1="364" y1="69" x2="398" y2="85" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="380" cy="91" r="9.5" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+          <line x1="380" y1="91" x2="380" y2="85" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+          <line x1="380" y1="91" x2="385" y2="93" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+          <rect x="372" y="16" width="58" height="18" rx="9" fill="#ea580c"/>
+          <text x="401" y="28" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">⏰ 마감</text>
         </g>
 
-        <!-- ZONE 3: Bookshelf (관심사) -->
         <g class="iso-hotspot" data-zone="interest" tabindex="0">
-          <polygon points="444,154 504,183 504,124 444,95" fill="#a16207" stroke="#713f12" stroke-width="2"/>
-          <polygon points="444,125 504,154 504,148 444,119" fill="#d97706"/>
-          <polygon points="454,119 466,125 466,108 454,102" fill="#38bdf8"/>
-          <polygon points="468,126 479,131 479,113 468,108" fill="#10b981"/>
-          <circle cx="490" cy="128" r="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
-          <path d="M485,123 Q490,128 485,133 M495,123 Q490,128 495,133" fill="none" stroke="#dc2626" stroke-width="1.2"/>
-          <rect x="452" y="76" width="60" height="18" rx="9" fill="#7c3aed"/>
-          <text x="482" y="88" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">⭐ 관심사</text>
+          <polygon points="444,158 504,187 504,116 444,87" fill="rgba(124,74,33,0.14)" stroke="#6b3e1b" stroke-width="2.5"/>
+          <polygon points="444,124 504,153 504,148 444,119" fill="#7c4a21"/>
+          <polygon points="444,158 504,187 504,182 444,153" fill="#7c4a21"/>
+          <polygon points="452,118 463,123 463,106 452,101" fill="#0284c7"/>
+          <polygon points="465,124 475,129 475,112 465,107" fill="#059669"/>
+          <ellipse cx="489" cy="127" rx="8" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="489" cy="119" rx="4" ry="1.5" fill="#e2e8f0"/>
+          <circle cx="468" cy="154" r="7.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+          <path d="M463,149 Q468,154 463,159 M473,149 Q468,154 473,159" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+          <rect x="452" y="68" width="60" height="18" rx="9" fill="#7c3aed"/>
+          <text x="482" y="80" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">⭐ 관심사</text>
         </g>
 
-        <!-- Central Desk & Momo -->
         <g>
-          <polygon points="320,218 258,187 320,156 382,187" fill="#fefcf8" stroke="#cbd5e1" stroke-width="2"/>
-          <polygon points="258,187 320,218 320,238 258,207" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
-          <polygon points="320,218 382,187 382,207 320,238" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
-          <polygon points="315,192 292,181 315,170 338,181" fill="#334155"/>
-          <polygon points="315,170 338,181 338,162 315,151" fill="#38bdf8" stroke="#1e293b" stroke-width="1.5"/>
-          <ellipse cx="348" cy="190" rx="6" ry="4" fill="#fb7185"/>
-          <rect x="342" y="182" width="12" height="8" fill="#fb7185"/>
-          <ellipse cx="348" cy="182" rx="6" ry="3.5" fill="#78350f"/>
+          <polygon points="315,198 282,182 315,166 348,182" fill="#e11d48" stroke="#9f1239" stroke-width="1.8"/>
+          <polygon points="315,194 289,182 315,170 341,182" fill="#fb7185" opacity="0.5"/>
 
           <g class="momo-float" id="momoMascot" tabindex="0">
-            <ellipse cx="315" cy="171" rx="19" ry="5.5" fill="rgba(15,23,42,0.16)"/>
-            <path d="M291,142 C291,120 339,120 339,142" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
-            <rect x="287" y="137" width="6" height="12" rx="3" fill="#f43f5e"/>
-            <rect x="337" y="137" width="6" height="12" rx="3" fill="#f43f5e"/>
-            <path d="M290,147 Q292,157 302,158" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="303" cy="158" r="2.5" fill="#fbbf24"/>
-            <rect x="292" y="126" width="46" height="44" rx="15" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
-            <path d="M300,132 Q315,129 330,132" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
-            <rect x="303" y="137" width="24" height="21" rx="7" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"/>
+            <ellipse cx="315" cy="176" rx="19" ry="5.5" fill="rgba(69,39,15,0.2)"/>
+            <path d="M291,144 C291,122 339,122 339,144" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="287" y="139" width="6" height="12" rx="3" fill="#f43f5e"/>
+            <rect x="337" y="139" width="6" height="12" rx="3" fill="#f43f5e"/>
+            <path d="M290,149 Q292,159 302,160" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="303" cy="160" r="2.5" fill="#fbbf24"/>
+            <rect x="292" y="128" width="46" height="44" rx="15" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+            <path d="M300,134 Q315,131 330,134" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+            <rect x="303" y="139" width="24" height="21" rx="7" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"/>
             <g class="momo-eye-blink">
-              <circle cx="309.5" cy="145.5" r="3.1" fill="#0f172a"/>
-              <circle cx="308.5" cy="144.3" r="1.1" fill="#ffffff"/>
-              <circle cx="320.5" cy="145.5" r="3.1" fill="#0f172a"/>
-              <circle cx="319.5" cy="144.3" r="1.1" fill="#ffffff"/>
+              <circle cx="309.5" cy="147.5" r="3.1" fill="#0f172a"/>
+              <circle cx="308.5" cy="146.3" r="1.1" fill="#ffffff"/>
+              <circle cx="320.5" cy="147.5" r="3.1" fill="#0f172a"/>
+              <circle cx="319.5" cy="146.3" r="1.1" fill="#ffffff"/>
             </g>
-            <ellipse cx="304.5" cy="150.5" rx="3.2" ry="2" fill="#fda4af"/>
-            <ellipse cx="325.5" cy="150.5" rx="3.2" ry="2" fill="#fda4af"/>
-            <path d="M311.5,151 Q313.2,154 315,151.8 Q316.8,154 318.5,151" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
-            <ellipse cx="290" cy="154" rx="5" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
-            <ellipse cx="340" cy="152" rx="5" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2" transform="rotate(-25 340 152)"/>
-            <polygon points="315,161 312,167 315,171 318,167" fill="#fbbf24" stroke="#d97706" stroke-width="1"/>
-            <rect x="278" y="96" width="74" height="21" rx="10.5" fill="#0f172a"/>
-            <polygon points="311,117 315,123 319,117" fill="#0f172a"/>
-            <text id="momoSpeech" x="315" y="110" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">모모 열일 중! ✨</text>
+            <ellipse cx="304.5" cy="152.5" rx="3.2" ry="2" fill="#fda4af"/>
+            <ellipse cx="325.5" cy="152.5" rx="3.2" ry="2" fill="#fda4af"/>
+            <path d="M311.5,153 Q313.2,156 315,153.8 Q316.8,156 318.5,153" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="290" cy="156" rx="5" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            <ellipse cx="340" cy="154" rx="5" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2" transform="rotate(-25 340 154)"/>
+            <polygon points="315,163 312,169 315,173 318,169" fill="#fbbf24" stroke="#d97706" stroke-width="1"/>
+            <rect x="275" y="98" width="80" height="21" rx="10.5" fill="#0f172a"/>
+            <polygon points="311,119 315,125 319,119" fill="#0f172a"/>
+            <text id="momoSpeech" x="315" y="112" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">모모 열일 중! ✨</text>
           </g>
+
+          <polygon points="320,235 268,209 320,183 372,209" fill="#854d27" stroke="#451a03" stroke-width="2"/>
+          <polygon points="268,209 320,235 320,244 268,218" fill="#6b3e1b"/>
+          <polygon points="320,235 372,209 372,218 320,244" fill="#5a3214"/>
+          <rect x="273" y="218" width="6" height="14" rx="2" fill="#5a3214"/>
+          <rect x="317" y="240" width="6" height="14" rx="2" fill="#451a03"/>
+          <rect x="361" y="218" width="6" height="14" rx="2" fill="#451a03"/>
+          <polygon points="314,215 294,205 314,195 334,205" fill="#334155"/>
+          <polygon points="314,195 334,205 334,189 314,179" fill="#38bdf8" stroke="#1e293b" stroke-width="1.5"/>
+          <ellipse cx="346" cy="212" rx="6" ry="3.5" fill="#a7f3d0" stroke="#059669" stroke-width="1"/>
+          <rect x="340" y="206" width="12" height="6" fill="#a7f3d0"/>
+          <ellipse cx="346" cy="206" rx="6" ry="3" fill="#84cc16"/>
+          <path d="M344,201 Q346,197 344,194 M348,201 Q350,197 348,194" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.8" stroke-linecap="round"/>
         </g>
 
-        <!-- ZONE 4: Parcel Boxes (택배) -->
         <g class="iso-hotspot" data-zone="parcel" tabindex="0">
           <polygon points="184,225 148,207 184,189 220,207" fill="#fcd34d" stroke="#b45309" stroke-width="2"/>
           <polygon points="148,207 184,225 184,254 148,236" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
           <polygon points="184,225 220,207 220,236 184,254" fill="#d97706" stroke="#b45309" stroke-width="2"/>
           <polygon points="180,223 190,228 190,192 180,197" fill="#fef3c7" opacity="0.85"/>
-          <polygon points="184,189 164,179 184,169 204,179" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-          <polygon points="164,179 184,189 184,203 164,193" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
-          <polygon points="184,189 204,179 204,193 184,203" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
-          <rect x="155" y="146" width="58" height="18" rx="9" fill="#d97706"/>
-          <text x="184" y="158" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">📦 택배</text>
+          <polygon points="184,189 164,179 184,169 204,179" fill="#fb7185" stroke="#be123c" stroke-width="1.5"/>
+          <polygon points="164,179 184,189 184,202 164,192" fill="#f43f5e" stroke="#be123c" stroke-width="1.5"/>
+          <polygon points="184,189 204,179 204,192 184,202" fill="#e11d48" stroke="#be123c" stroke-width="1.5"/>
+          <circle cx="184" cy="176" r="4" fill="#fda4af"/>
+          <rect x="155" y="144" width="58" height="18" rx="9" fill="#d97706"/>
+          <text x="184" y="156" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">📦 택배</text>
         </g>
 
         <g>
-          <polygon points="444,244 430,237 444,230 458,237" fill="#b45309"/>
-          <polygon points="430,237 444,244 444,262 430,255" fill="#9a3412"/>
-          <polygon points="444,244 458,237 458,255 444,262" fill="#7c2d12"/>
-          <ellipse cx="436" cy="222" rx="8" ry="13" fill="#10b981" transform="rotate(-22 436 222)"/>
-          <ellipse cx="452" cy="222" rx="8" ry="13" fill="#059669" transform="rotate(22 452 222)"/>
-          <ellipse cx="444" cy="215" rx="7" ry="14" fill="#34d399"/>
+          <polygon points="444,244 428,236 444,228 460,236" fill="#7c2d12"/>
+          <polygon points="428,236 444,244 444,260 428,252" fill="#57534e"/>
+          <polygon points="444,244 460,236 460,252 444,260" fill="#44403c"/>
+          <path d="M444,234 Q439,221 446,210" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="437" cy="214" rx="10" ry="6" fill="#15803d"/>
+          <ellipse cx="451" cy="208" rx="11" ry="6.5" fill="#16a34a"/>
+          <ellipse cx="445" cy="201" rx="9" ry="5.5" fill="#22c55e"/>
         </g>
       </svg>
     </div>
