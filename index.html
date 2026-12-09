@@ -462,6 +462,18 @@
   }
 
   .hidden { display: none; }
+
+  .muse-toggle-btn {
+    border: 1px solid var(--mint-border);
+    background: var(--mint-bg);
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
 </style>
 </head>
 <body>
@@ -477,245 +489,342 @@
     <div class="live-pill"><span class="live-dot"></span>8건 가동 중</div>
   </div>
 
-  <!-- Isometric Hanok Room Illustration (SVG) -->
+  <!-- Isometric Modern Office Illustration (Muse Compatible) -->
   <div class="room-stage">
     <div class="room-top">
-      <span class="room-caption">🏯 모모의 한옥 비서실</span>
-      <span class="room-hint">한옥 소품을 눌러 바로 확인해 보세요</span>
+      <span class="room-caption">🏢 모모 × 뮤즈 비서실</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="room-hint">캐릭터를 눌러 상태·업무를 확인하세요</span>
+        <button class="muse-toggle-btn" id="museModeBtn" type="button">✨ 뮤즈 호환 ON</button>
+      </div>
     </div>
-    <div class="svg-wrap">
-      <svg class="iso-svg" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="모모의 아늑한 한옥 비서실 일러스트">
+    <div class="svg-wrap" style="background:linear-gradient(180deg,#f9f6ef 0%,#f2ece0 100%);">
+      <svg class="iso-svg" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="모모와 뮤즈 호환 아이소메트릭 비서실">
         <defs>
-          <linearGradient id="hanjiLeft" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fdf8ee"/>
-            <stop offset="100%" stop-color="#f2e6cf"/>
+          <linearGradient id="wallLeft" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fbf9f3"/>
+            <stop offset="100%" stop-color="#f1eadc"/>
           </linearGradient>
-          <linearGradient id="hanjiRight" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f8efe0"/>
-            <stop offset="100%" stop-color="#e8d8bc"/>
+          <linearGradient id="wallRight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6f1e5"/>
+            <stop offset="100%" stop-color="#ebe1ce"/>
           </linearGradient>
-          <linearGradient id="maruGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#d8a972"/>
-            <stop offset="100%" stop-color="#b98349"/>
+          <linearGradient id="floorWood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eedec6"/>
+            <stop offset="100%" stop-color="#dfc9a8"/>
           </linearGradient>
-          <linearGradient id="changhoGlow" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fefce8"/>
-            <stop offset="100%" stop-color="#fde68a"/>
+          <linearGradient id="glassPane" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#89a7ac" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#607e84" stop-opacity="0.78"/>
           </linearGradient>
         </defs>
 
-        <polygon points="320,318 92,208 320,98 548,208" fill="rgba(69,39,15,0.12)"/>
-        <polygon points="104,196 320,90 320,20 104,126" fill="url(#hanjiLeft)" stroke="#7c4a21" stroke-width="2.5"/>
-        <polygon points="320,90 536,196 536,126 320,20" fill="url(#hanjiRight)" stroke="#7c4a21" stroke-width="2.5"/>
-        <polygon points="100,128 320,18 320,28 100,138" fill="#6b3e1b"/>
-        <polygon points="320,18 540,128 540,138 320,28" fill="#5a3214"/>
-        <rect x="315" y="20" width="10" height="72" fill="#6b3e1b"/>
-        <rect x="100" y="126" width="9" height="72" fill="#7c4a21"/>
-        <rect x="531" y="126" width="9" height="72" fill="#5a3214"/>
-        <polygon points="104,196 320,90 320,82 104,188" fill="#854d27"/>
-        <polygon points="320,90 536,196 536,188 320,82" fill="#713f1c"/>
-
-        <polygon points="320,302 104,196 320,90 536,196" fill="url(#maruGrad)" stroke="#7c4a21" stroke-width="2.5"/>
-        <line x1="158" y1="222" x2="374" y2="116" stroke="#925e2c" stroke-width="1.2" opacity="0.65"/>
-        <line x1="212" y1="249" x2="428" y2="143" stroke="#925e2c" stroke-width="1.2" opacity="0.65"/>
-        <line x1="266" y1="275" x2="482" y2="169" stroke="#925e2c" stroke-width="1.2" opacity="0.65"/>
-        <line x1="160" y1="168" x2="376" y2="274" stroke="#925e2c" stroke-width="1" opacity="0.35"/>
-        <line x1="214" y1="142" x2="430" y2="248" stroke="#925e2c" stroke-width="1" opacity="0.35"/>
-
-        <polygon points="320,268 214,216 320,164 426,216" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-        <polygon points="320,256 238,216 320,176 402,216" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
-        <polygon points="320,242 266,216 320,190 374,216" fill="#fef9c3" opacity="0.85"/>
-
+        <!-- Top Left Agent Card: ㅁ 모모 -->
         <g>
-          <polygon points="134,162 218,121 218,64 134,105" fill="url(#changhoGlow)" stroke="#6b3e1b" stroke-width="3.5"/>
-          <path d="M162,146 Q165,118 160,96" fill="none" stroke="#84cc16" stroke-width="2" opacity="0.35"/>
-          <path d="M160,115 Q172,108 176,112" fill="none" stroke="#84cc16" stroke-width="1.8" opacity="0.35"/>
-          <path d="M192,131 Q194,104 190,82" fill="none" stroke="#84cc16" stroke-width="2" opacity="0.35"/>
-          <line x1="162" y1="91" x2="162" y2="148" stroke="#7c4a21" stroke-width="2"/>
-          <line x1="190" y1="77" x2="190" y2="134" stroke="#7c4a21" stroke-width="2"/>
-          <line x1="134" y1="124" x2="218" y2="83" stroke="#7c4a21" stroke-width="1.8"/>
-          <line x1="134" y1="143" x2="218" y2="102" stroke="#7c4a21" stroke-width="1.8"/>
+          <rect x="34" y="16" width="186" height="54" rx="12" fill="#fbf9f4" stroke="#b9b2a4" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="127" y="37" fill="#1c1b18" font-size="12.5" font-weight="800" text-anchor="middle">🟦 모모</text>
+          <text x="127" y="55" fill="#6f6a60" font-size="10.5" font-weight="600" text-anchor="middle">개인 비서 · 자율 실행</text>
+          <line x1="127" y1="70" x2="127" y2="86" stroke="#c7bfb0" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <circle cx="127" cy="88" r="2.5" fill="#b9b2a4"/>
         </g>
 
+        <!-- Top Right Agent Card: ✨ 뮤즈 호환 -->
+        <g>
+          <rect x="498" y="16" width="188" height="54" rx="12" fill="#fbf9f4" stroke="#b9b2a4" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="592" y="37" fill="#1c1b18" font-size="12.5" font-weight="800" text-anchor="middle">✨ 뮤즈 호환</text>
+          <text x="592" y="55" fill="#6f6a60" font-size="10.5" font-weight="600" text-anchor="middle">정기 태스크 8 · 실시간 연동</text>
+          <line x1="592" y1="70" x2="592" y2="86" stroke="#c7bfb0" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <circle cx="592" cy="88" r="2.5" fill="#b9b2a4"/>
+        </g>
+
+        <!-- Drop shadow -->
+        <polygon points="360,418 52,268 360,118 668,268" fill="rgba(75,55,30,0.08)"/>
+
+        <!-- Left & Right Walls -->
+        <polygon points="62,256 360,110 360,34 62,180" fill="url(#wallLeft)" stroke="#d9d0be" stroke-width="1.8"/>
+        <polygon points="360,110 658,256 658,180 360,34" fill="url(#wallRight)" stroke="#d9d0be" stroke-width="1.8"/>
+
+        <!-- Wall Pictures -->
+        <polygon points="266,136 312,113 312,84 266,107" fill="#dbeafe" stroke="#b8ab96" stroke-width="2"/>
+        <circle cx="288" cy="112" r="3" fill="#60a5fa"/>
+        <polygon points="488,154 522,171 522,144 488,127" fill="#e6efe9" stroke="#b8ab96" stroke-width="2"/>
+        <polygon points="528,174 552,186 552,163 528,151" fill="#f3ebe0" stroke="#b8ab96" stroke-width="2"/>
+
+        <!-- Right Wood Slat Wall & MOMO Signboard -->
+        <g>
+          <polygon points="562,208 652,252 652,182 562,138" fill="#dfcaa8" stroke="#c7ae88" stroke-width="1.5"/>
+          <line x1="574" y1="144" x2="574" y2="214" stroke="#c8b08a" stroke-width="2"/>
+          <line x1="588" y1="151" x2="588" y2="221" stroke="#c8b08a" stroke-width="2"/>
+          <line x1="602" y1="158" x2="602" y2="228" stroke="#c8b08a" stroke-width="2"/>
+          <line x1="616" y1="165" x2="616" y2="235" stroke="#c8b08a" stroke-width="2"/>
+          <line x1="630" y1="172" x2="630" y2="242" stroke="#c8b08a" stroke-width="2"/>
+          <line x1="644" y1="179" x2="644" y2="249" stroke="#c8b08a" stroke-width="2"/>
+          <!-- Signboard -->
+          <polygon points="576,144 646,178 646,154 576,120" fill="#1e3a34" stroke="#0f231f" stroke-width="1.5"/>
+          <text x="611" y="154" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle" transform="skewY(25.5) translate(0,-273)">MOMO</text>
+        </g>
+
+        <!-- Isometric Wood Floor -->
+        <polygon points="360,404 62,256 360,110 658,256" fill="url(#floorWood)" stroke="#cbb696" stroke-width="2"/>
+        <!-- Floor Planks -->
+        <line x1="112" y1="281" x2="410" y2="135" stroke="#d1bc9a" stroke-width="1" opacity="0.7"/>
+        <line x1="162" y1="306" x2="460" y2="160" stroke="#d1bc9a" stroke-width="1" opacity="0.7"/>
+        <line x1="212" y1="331" x2="510" y2="185" stroke="#d1bc9a" stroke-width="1" opacity="0.7"/>
+        <line x1="262" y1="355" x2="560" y2="209" stroke="#d1bc9a" stroke-width="1" opacity="0.7"/>
+        <line x1="312" y1="380" x2="610" y2="234" stroke="#d1bc9a" stroke-width="1" opacity="0.7"/>
+
+        <!-- Lounge Rug & Door & Sofa (Left) -->
+        <polygon points="154,300 84,265 154,230 224,265" fill="#f5efe3" stroke="#dfd4c0" stroke-width="1.2"/>
+        <polygon points="84,234 128,212 128,150 84,172" fill="#d8e7e5" stroke="#7c9895" stroke-width="2"/>
+        <circle cx="121" cy="184" r="2.2" fill="#64748b"/>
+        <!-- Sofa -->
+        <g>
+          <polygon points="86,252 146,222 162,230 102,260" fill="#cbd8d2" stroke="#8fa39b" stroke-width="1.5"/>
+          <polygon points="86,252 102,260 102,272 86,264" fill="#9fb2aa"/>
+          <polygon points="102,260 162,230 162,242 102,272" fill="#aebfb8"/>
+          <polygon points="84,236 144,206 148,222 88,252" fill="#dce6e1" stroke="#8fa39b" stroke-width="1.4"/>
+        </g>
+
+        <!-- Back Glass Meeting Room -->
+        <g>
+          <polygon points="272,188 358,146 358,92 272,134" fill="url(#glassPane)" stroke="#526c72" stroke-width="2.2"/>
+          <polygon points="358,146 444,188 444,134 358,92" fill="url(#glassPane)" stroke="#526c72" stroke-width="2.2"/>
+          <!-- Round Meeting Table -->
+          <ellipse cx="358" cy="176" rx="34" ry="18" fill="#d8b994" stroke="#a68158" stroke-width="1.8"/>
+          <rect x="348" y="160" width="16" height="12" rx="2" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1"/>
+          <circle cx="373" cy="172" r="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <!-- Meeting Side Panels -->
+          <polygon points="272,188 318,210 318,162 272,140" fill="url(#glassPane)" stroke="#526c72" stroke-width="2"/>
+          <polygon points="402,208 444,188 444,140 402,160" fill="url(#glassPane)" stroke="#526c72" stroke-width="2"/>
+        </g>
+
+        <!-- Bookshelf & Plants -->
+        <g>
+          <polygon points="164,196 226,166 226,104 164,134" fill="#9c6b43" stroke="#6f4728" stroke-width="2"/>
+          <line x1="168" y1="152" x2="222" y2="125" stroke="#6f4728" stroke-width="2"/>
+          <line x1="168" y1="173" x2="222" y2="146" stroke="#6f4728" stroke-width="2"/>
+          <rect x="176" y="135" width="7" height="13" fill="#e11d48" transform="skewY(-26) translate(0,82)"/>
+          <rect x="185" y="133" width="6" height="15" fill="#0284c7" transform="skewY(-26) translate(0,86)"/>
+          <rect x="194" y="136" width="8" height="12" fill="#10b981" transform="skewY(-26) translate(0,90)"/>
+        </g>
+        <!-- Potted Plants -->
+        <g>
+          <ellipse cx="70" cy="252" rx="10" ry="6" fill="#9a6b48"/>
+          <path d="M70,248 Q60,232 56,222 M70,248 Q70,228 72,216 M70,248 Q80,232 84,224" stroke="#4d7c4f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        </g>
+        <g>
+          <ellipse cx="494" cy="196" rx="9" ry="5" fill="#a47551"/>
+          <path d="M494,192 Q486,178 484,168 M494,192 Q494,174 496,164 M494,192 Q502,178 506,170" stroke="#4d7c4f" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- DESK 1: 인스 (SNS/트렌드) -->
+        <g class="iso-hotspot" data-zone="sns" tabindex="0">
+          <!-- Character: Beret Dog -->
+          <circle cx="212" cy="176" r="14" fill="#f7e3c6" stroke="#8b5e34" stroke-width="1.8"/>
+          <ellipse cx="212" cy="164" rx="14" ry="6" fill="#2d6a4f"/>
+          <circle cx="207" cy="176" r="2" fill="#1c1b18"/>
+          <circle cx="217" cy="176" r="2" fill="#1c1b18"/>
+          <ellipse cx="212" cy="180" rx="2.5" ry="1.8" fill="#5c3a21"/>
+          <rect x="200" y="189" width="24" height="14" rx="6" fill="#be123c"/>
+          <!-- Desk -->
+          <polygon points="154,218 206,192 246,212 194,238" fill="#d8ab7a" stroke="#9b6d41" stroke-width="1.8"/>
+          <polygon points="154,218 194,238 194,246 154,226" fill="#b98756"/>
+          <polygon points="194,238 246,212 246,220 194,246" fill="#a27244"/>
+          <polygon points="184,210 202,201 202,185 184,194" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+          <!-- Label & Status -->
+          <rect x="182" y="136" width="44" height="20" rx="10" fill="#ffffff" stroke="#d6cfc2" stroke-width="1.2"/>
+          <text x="204" y="150" fill="#1c1b18" font-size="11" font-weight="800" text-anchor="middle">인스</text>
+          <rect class="crew-pill-bg" data-crew="ins" x="229" y="137" width="34" height="18" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+          <text class="crew-pill-txt" data-crew="ins" x="246" y="150" fill="#166534" font-size="9.5" font-weight="700" text-anchor="middle">활성</text>
+        </g>
+
+        <!-- DESK 2: 사랑이 (일정/가족) -->
         <g class="iso-hotspot active-zone" data-zone="schedule" tabindex="0">
-          <polygon points="244,114 294,89 294,40 244,65" fill="#fffdf7" stroke="#0284c7" stroke-width="2.2"/>
-          <line x1="241" y1="66" x2="297" y2="39" stroke="#6b3e1b" stroke-width="4" stroke-linecap="round"/>
-          <line x1="241" y1="115" x2="297" y2="88" stroke="#6b3e1b" stroke-width="4" stroke-linecap="round"/>
-          <polygon points="244,75 294,50 294,42 244,67" fill="#0284c7"/>
-          <circle cx="261" cy="88" r="3.5" fill="#e11d48"/>
-          <circle cx="277" cy="80" r="3.5" fill="#059669"/>
-          <rect x="234" y="20" width="52" height="18" rx="9" fill="#0284c7"/>
-          <text x="260" y="32" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">📅 일정</text>
+          <!-- Character: Bear -->
+          <circle cx="268" cy="215" r="4.5" fill="#b98758" stroke="#784f2b" stroke-width="1.5"/>
+          <circle cx="290" cy="215" r="4.5" fill="#b98758" stroke="#784f2b" stroke-width="1.5"/>
+          <circle cx="279" cy="224" r="14" fill="#caa074" stroke="#784f2b" stroke-width="1.8"/>
+          <circle cx="274" cy="223" r="2" fill="#1c1b18"/>
+          <circle cx="284" cy="223" r="2" fill="#1c1b18"/>
+          <ellipse cx="279" cy="227" rx="4.5" ry="3.2" fill="#f5e6d3"/>
+          <circle cx="279" cy="226" r="1.5" fill="#3e2723"/>
+          <rect x="267" y="237" width="24" height="14" rx="6" fill="#2d6a4f"/>
+          <!-- Desk -->
+          <polygon points="214,256 266,230 308,251 256,277" fill="#d8ab7a" stroke="#9b6d41" stroke-width="1.8"/>
+          <polygon points="214,256 256,277 256,285 214,264" fill="#b98756"/>
+          <polygon points="256,277 308,251 308,259 256,285" fill="#a27244"/>
+          <polygon points="236,251 256,241 256,225 236,235" fill="#1e293b"/>
+          <!-- Label & Status -->
+          <rect x="242" y="183" width="54" height="20" rx="10" fill="#ffffff" stroke="#d6cfc2" stroke-width="1.2"/>
+          <text x="269" y="197" fill="#1c1b18" font-size="11" font-weight="800" text-anchor="middle">사랑이</text>
+          <rect class="crew-pill-bg" data-crew="sarang" x="299" y="184" width="34" height="18" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+          <text class="crew-pill-txt" data-crew="sarang" x="316" y="197" fill="#166534" font-size="9.5" font-weight="700" text-anchor="middle">활성</text>
         </g>
 
-        <g class="iso-hotspot" data-zone="deadline" tabindex="0">
-          <polygon points="350,83 422,118 422,68 350,33" fill="#7c4a21" stroke="#451a03" stroke-width="2.5"/>
-          <polygon points="356,80 416,109 416,71 356,42" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
-          <line x1="364" y1="56" x2="408" y2="77" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
-          <line x1="364" y1="69" x2="398" y2="85" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="380" cy="91" r="9.5" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
-          <line x1="380" y1="91" x2="380" y2="85" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
-          <line x1="380" y1="91" x2="385" y2="93" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
-          <rect x="372" y="16" width="58" height="18" rx="9" fill="#ea580c"/>
-          <text x="401" y="28" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">⏰ 마감</text>
+        <!-- DESK 3: ㅎ / 모모 (뉴스·신문) -->
+        <g class="iso-hotspot momo-float" data-zone="paper" tabindex="0">
+          <!-- Character: Sky/Gray Kitty -->
+          <polygon points="338,175 344,162 350,173" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+          <polygon points="356,173 362,162 368,175" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+          <circle cx="353" cy="183" r="13.5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+          <g class="momo-eye-blink">
+            <circle cx="348" cy="182" r="2" fill="#0f172a"/>
+            <circle cx="358" cy="182" r="2" fill="#0f172a"/>
+          </g>
+          <path d="M351,186 Q353,188 355,186" stroke="#0f172a" stroke-width="1.4" fill="none"/>
+          <rect x="342" y="196" width="22" height="13" rx="5" fill="#3b82f6"/>
+          <!-- Desk -->
+          <polygon points="300,214 352,188 394,209 342,235" fill="#d8ab7a" stroke="#9b6d41" stroke-width="1.8"/>
+          <polygon points="300,214 342,235 342,243 300,222" fill="#b98756"/>
+          <polygon points="342,235 394,209 394,217 342,243" fill="#a27244"/>
+          <polygon points="326,210 344,201 344,187 326,196" fill="#334155"/>
+          <!-- Label & Status -->
+          <rect x="331" y="142" width="32" height="20" rx="10" fill="#ffffff" stroke="#d6cfc2" stroke-width="1.2"/>
+          <text x="347" y="156" fill="#1c1b18" font-size="11" font-weight="800" text-anchor="middle">모모</text>
+          <rect class="crew-pill-bg" data-crew="momo" x="366" y="143" width="34" height="18" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+          <text class="crew-pill-txt" data-crew="momo" x="383" y="156" fill="#166534" font-size="9.5" font-weight="700" text-anchor="middle">활성</text>
         </g>
 
+        <!-- DESK 4: 집 (동네·식단·관심) -->
         <g class="iso-hotspot" data-zone="interest" tabindex="0">
-          <polygon points="444,158 504,187 504,116 444,87" fill="rgba(124,74,33,0.14)" stroke="#6b3e1b" stroke-width="2.5"/>
-          <polygon points="444,124 504,153 504,148 444,119" fill="#7c4a21"/>
-          <polygon points="444,158 504,187 504,182 444,153" fill="#7c4a21"/>
-          <polygon points="452,118 463,123 463,106 452,101" fill="#0284c7"/>
-          <polygon points="465,124 475,129 475,112 465,107" fill="#059669"/>
-          <ellipse cx="489" cy="127" rx="8" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-          <ellipse cx="489" cy="119" rx="4" ry="1.5" fill="#e2e8f0"/>
-          <circle cx="468" cy="154" r="7.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
-          <path d="M463,149 Q468,154 463,159 M473,149 Q468,154 473,159" fill="none" stroke="#dc2626" stroke-width="1.1"/>
-          <rect x="452" y="68" width="60" height="18" rx="9" fill="#7c3aed"/>
-          <text x="482" y="80" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">⭐ 관심사</text>
+          <!-- Character: White Puppy -->
+          <ellipse cx="445" cy="212" rx="4" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+          <ellipse cx="465" cy="212" rx="4" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+          <circle cx="455" cy="219" r="13.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+          <circle cx="450" cy="218" r="2" fill="#1e293b"/>
+          <circle cx="460" cy="218" r="2" fill="#1e293b"/>
+          <circle cx="455" cy="222" r="1.8" fill="#64748b"/>
+          <rect x="444" y="232" width="22" height="12" rx="5" fill="#785130"/>
+          <!-- Desk -->
+          <polygon points="384,248 436,222 486,247 434,273" fill="#d8ab7a" stroke="#9b6d41" stroke-width="1.8"/>
+          <polygon points="384,248 434,273 434,281 384,256" fill="#b98756"/>
+          <polygon points="434,273 486,247 486,255 434,281" fill="#a27244"/>
+          <polygon points="402,243 422,233 430,238 410,248" fill="#334155"/>
+          <!-- Label & Status -->
+          <rect x="434" y="177" width="32" height="20" rx="10" fill="#ffffff" stroke="#d6cfc2" stroke-width="1.2"/>
+          <text x="450" y="191" fill="#1c1b18" font-size="11" font-weight="800" text-anchor="middle">집</text>
+          <rect class="crew-pill-bg" data-crew="jip" x="469" y="178" width="34" height="18" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+          <text class="crew-pill-txt" data-crew="jip" x="486" y="191" fill="#166534" font-size="9.5" font-weight="700" text-anchor="middle">활성</text>
         </g>
 
-        <g>
-          <polygon points="315,198 282,182 315,166 348,182" fill="#e11d48" stroke="#9f1239" stroke-width="1.8"/>
-          <polygon points="315,194 289,182 315,170 341,182" fill="#fb7185" opacity="0.5"/>
-
-          <g class="momo-float" id="momoMascot" tabindex="0">
-            <ellipse cx="315" cy="176" rx="19" ry="5.5" fill="rgba(69,39,15,0.2)"/>
-            <path d="M291,144 C291,122 339,122 339,144" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
-            <rect x="287" y="139" width="6" height="12" rx="3" fill="#f43f5e"/>
-            <rect x="337" y="139" width="6" height="12" rx="3" fill="#f43f5e"/>
-            <path d="M290,149 Q292,159 302,160" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="303" cy="160" r="2.5" fill="#fbbf24"/>
-            <rect x="292" y="128" width="46" height="44" rx="15" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
-            <path d="M300,134 Q315,131 330,134" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
-            <rect x="303" y="139" width="24" height="21" rx="7" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"/>
-            <g class="momo-eye-blink">
-              <circle cx="309.5" cy="147.5" r="3.1" fill="#0f172a"/>
-              <circle cx="308.5" cy="146.3" r="1.1" fill="#ffffff"/>
-              <circle cx="320.5" cy="147.5" r="3.1" fill="#0f172a"/>
-              <circle cx="319.5" cy="146.3" r="1.1" fill="#ffffff"/>
-            </g>
-            <ellipse cx="304.5" cy="152.5" rx="3.2" ry="2" fill="#fda4af"/>
-            <ellipse cx="325.5" cy="152.5" rx="3.2" ry="2" fill="#fda4af"/>
-            <path d="M311.5,153 Q313.2,156 315,153.8 Q316.8,156 318.5,153" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
-            <ellipse cx="290" cy="156" rx="5" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
-            <ellipse cx="340" cy="154" rx="5" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2" transform="rotate(-25 340 154)"/>
-            <polygon points="315,163 312,169 315,173 318,169" fill="#fbbf24" stroke="#d97706" stroke-width="1"/>
-            <rect x="275" y="98" width="80" height="21" rx="10.5" fill="#0f172a"/>
-            <polygon points="311,119 315,125 319,119" fill="#0f172a"/>
-            <text id="momoSpeech" x="315" y="112" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">모모 열일 중! ✨</text>
-          </g>
-
-          <polygon points="320,235 268,209 320,183 372,209" fill="#854d27" stroke="#451a03" stroke-width="2"/>
-          <polygon points="268,209 320,235 320,244 268,218" fill="#6b3e1b"/>
-          <polygon points="320,235 372,209 372,218 320,244" fill="#5a3214"/>
-          <rect x="273" y="218" width="6" height="14" rx="2" fill="#5a3214"/>
-          <rect x="317" y="240" width="6" height="14" rx="2" fill="#451a03"/>
-          <rect x="361" y="218" width="6" height="14" rx="2" fill="#451a03"/>
-          <polygon points="314,215 294,205 314,195 334,205" fill="#334155"/>
-          <polygon points="314,195 334,205 334,189 314,179" fill="#38bdf8" stroke="#1e293b" stroke-width="1.5"/>
-          <ellipse cx="346" cy="212" rx="6" ry="3.5" fill="#a7f3d0" stroke="#059669" stroke-width="1"/>
-          <rect x="340" y="206" width="12" height="6" fill="#a7f3d0"/>
-          <ellipse cx="346" cy="206" rx="6" ry="3" fill="#84cc16"/>
-          <path d="M344,201 Q346,197 344,194 M348,201 Q350,197 348,194" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.8" stroke-linecap="round"/>
+        <!-- DESK 5: 보스 (청파님 대표석) -->
+        <g class="iso-hotspot" data-zone="all" tabindex="0">
+          <!-- Character: Boss Bear -->
+          <circle cx="566" cy="212" r="4.5" fill="#475569"/>
+          <circle cx="586" cy="212" r="4.5" fill="#475569"/>
+          <circle cx="576" cy="222" r="14.5" fill="#64748b" stroke="#334155" stroke-width="1.8"/>
+          <circle cx="571" cy="221" r="2" fill="#0f172a"/>
+          <circle cx="581" cy="221" r="2" fill="#0f172a"/>
+          <ellipse cx="576" cy="226" rx="5" ry="3.5" fill="#e2e8f0"/>
+          <rect x="562" y="236" width="28" height="16" rx="6" fill="#334155"/>
+          <path d="M568,236 L576,244 L584,236" stroke="#ef4444" stroke-width="2.5" fill="none"/>
+          <!-- Big Boss Desk -->
+          <polygon points="492,248 548,220 626,259 570,287" fill="#d8ab7a" stroke="#9b6d41" stroke-width="2"/>
+          <polygon points="492,248 570,287 570,302 492,263" fill="#b98756"/>
+          <polygon points="570,287 626,259 626,274 570,302" fill="#a27244"/>
+          <!-- Nameplate on Desk -->
+          <polygon points="518,261 564,284 564,270 518,247" fill="#1e293b"/>
+          <text x="541" y="269" fill="#ffffff" font-size="9" font-weight="800" text-anchor="middle" transform="skewY(26) translate(0,-249)">청파</text>
+          <!-- Label -->
+          <rect x="551" y="182" width="50" height="21" rx="10.5" fill="#1e293b"/>
+          <text x="576" y="196" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">보스</text>
         </g>
 
+        <!-- DESK 6: 태 (택배·알림) -->
         <g class="iso-hotspot" data-zone="parcel" tabindex="0">
-          <polygon points="184,225 148,207 184,189 220,207" fill="#fcd34d" stroke="#b45309" stroke-width="2"/>
-          <polygon points="148,207 184,225 184,254 148,236" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
-          <polygon points="184,225 220,207 220,236 184,254" fill="#d97706" stroke="#b45309" stroke-width="2"/>
-          <polygon points="180,223 190,228 190,192 180,197" fill="#fef3c7" opacity="0.85"/>
-          <polygon points="184,189 164,179 184,169 204,179" fill="#fb7185" stroke="#be123c" stroke-width="1.5"/>
-          <polygon points="164,179 184,189 184,202 164,192" fill="#f43f5e" stroke="#be123c" stroke-width="1.5"/>
-          <polygon points="184,189 204,179 204,192 184,202" fill="#e11d48" stroke="#be123c" stroke-width="1.5"/>
-          <circle cx="184" cy="176" r="4" fill="#fda4af"/>
-          <rect x="155" y="144" width="58" height="18" rx="9" fill="#d97706"/>
-          <text x="184" y="156" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">📦 택배</text>
+          <!-- Character: Mint Bear with Tablet -->
+          <circle cx="172" cy="273" r="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.3"/>
+          <circle cx="192" cy="273" r="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.3"/>
+          <circle cx="182" cy="283" r="13.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+          <circle cx="177" cy="282" r="2" fill="#0f172a"/>
+          <circle cx="187" cy="282" r="2" fill="#0f172a"/>
+          <rect x="169" y="296" width="26" height="24" rx="7" fill="#94a3b8"/>
+          <rect x="174" y="298" width="16" height="12" rx="2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
+          <!-- Label & Status -->
+          <rect x="166" y="244" width="32" height="20" rx="10" fill="#ffffff" stroke="#d6cfc2" stroke-width="1.2"/>
+          <text x="182" y="258" fill="#1c1b18" font-size="11" font-weight="800" text-anchor="middle">태</text>
+          <rect class="crew-pill-bg" data-crew="tae" x="201" y="245" width="34" height="18" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+          <text class="crew-pill-txt" data-crew="tae" x="218" y="258" fill="#166534" font-size="9.5" font-weight="700" text-anchor="middle">활성</text>
         </g>
 
-        <g>
-          <polygon points="444,244 428,236 444,228 460,236" fill="#7c2d12"/>
-          <polygon points="428,236 444,244 444,260 428,252" fill="#57534e"/>
-          <polygon points="444,244 460,236 460,252 444,260" fill="#44403c"/>
-          <path d="M444,234 Q439,221 446,210" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
-          <ellipse cx="437" cy="214" rx="10" ry="6" fill="#15803d"/>
-          <ellipse cx="451" cy="208" rx="11" ry="6.5" fill="#16a34a"/>
-          <ellipse cx="445" cy="201" rx="9" ry="5.5" fill="#22c55e"/>
+        <!-- DESK 7: 차 (마감·생활) -->
+        <g class="iso-hotspot" data-zone="deadline" tabindex="0">
+          <!-- Character: Panda Puppy -->
+          <circle cx="284" cy="309" r="4.5" fill="#334155"/>
+          <circle cx="304" cy="309" r="4.5" fill="#334155"/>
+          <circle cx="294" cy="318" r="13.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+          <ellipse cx="289" cy="317" rx="3.5" ry="4" fill="#334155"/>
+          <ellipse cx="299" cy="317" rx="3.5" ry="4" fill="#334155"/>
+          <circle cx="289" cy="317" r="1.2" fill="#ffffff"/>
+          <circle cx="299" cy="317" r="1.2" fill="#ffffff"/>
+          <rect x="281" y="331" width="26" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+          <!-- Label & Status -->
+          <rect x="278" y="279" width="32" height="20" rx="10" fill="#ffffff" stroke="#d6cfc2" stroke-width="1.2"/>
+          <text x="294" y="293" fill="#1c1b18" font-size="11" font-weight="800" text-anchor="middle">차</text>
+          <rect class="crew-pill-bg" data-crew="cha" x="313" y="280" width="34" height="18" rx="9" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1"/>
+          <text class="crew-pill-txt" data-crew="cha" x="330" y="293" fill="#3730a3" font-size="9.5" font-weight="700" text-anchor="middle">외근</text>
         </g>
 
-        <g class="pet-cat" id="petCat" tabindex="0">
-          <ellipse cx="242" cy="264" rx="16" ry="5" fill="rgba(69,39,15,0.2)"/>
-          <path class="cat-tail" d="M227,257 Q212,248 216,232 Q218,225 223,228" fill="none" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/>
-          <ellipse cx="242" cy="253" rx="14" ry="11" fill="#fbbf24" stroke="#d97706" stroke-width="1.6"/>
-          <path d="M236,245 Q242,248 248,245" fill="none" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="246" cy="238" r="11" fill="#fbbf24" stroke="#d97706" stroke-width="1.6"/>
-          <polygon points="236,232 238,221 244,228" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
-          <polygon points="248,228 254,221 256,232" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
-          <polygon points="238,230 239,224 242,228" fill="#fda4af"/>
-          <polygon points="250,228 253,224 254,230" fill="#fda4af"/>
-          <line x1="246" y1="229" x2="246" y2="233" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>
-          <line x1="243" y1="230" x2="244" y2="233" stroke="#b45309" stroke-width="1.2" stroke-linecap="round"/>
-          <line x1="249" y1="230" x2="248" y2="233" stroke="#b45309" stroke-width="1.2" stroke-linecap="round"/>
-          <g class="momo-eye-blink">
-            <circle cx="242" cy="237" r="1.8" fill="#0f172a"/>
-            <circle cx="250" cy="237" r="1.8" fill="#0f172a"/>
+        <!-- DESK 8: 뮤즈 (Muse 호환 중심 캐릭터 + 초록 미니카/데스크) -->
+        <g class="iso-hotspot" data-zone="muse" tabindex="0">
+          <!-- Cute Teal Car Prop behind Muse -->
+          <g opacity="0.9">
+            <polygon points="312,332 356,310 388,326 344,348" fill="#4f867b" stroke="#2c544c" stroke-width="1.5"/>
+            <polygon points="322,319 354,303 376,314 344,330" fill="#6aa397" stroke="#2c544c" stroke-width="1.4"/>
+            <circle cx="328" cy="346" r="5" fill="#1e293b"/>
+            <circle cx="354" cy="358" r="5" fill="#1e293b"/>
           </g>
-          <polygon points="245,240 247,240 246,241.5" fill="#f43f5e"/>
-          <path d="M243.5,242.5 Q245,244 246,242.5 Q247,244 248.5,242.5" fill="none" stroke="#78350f" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="237" y1="239" x2="231" y2="238" stroke="#92400e" stroke-width="0.9"/>
-          <line x1="237" y1="241" x2="231" y2="242" stroke="#92400e" stroke-width="0.9"/>
-          <line x1="255" y1="239" x2="261" y2="238" stroke="#92400e" stroke-width="0.9"/>
-          <line x1="255" y1="241" x2="261" y2="242" stroke="#92400e" stroke-width="0.9"/>
-          <ellipse cx="239" cy="262" rx="3.5" ry="2.2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
-          <ellipse cx="248" cy="262" rx="3.5" ry="2.2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
-          <g id="catBubble" opacity="0.95">
-            <rect x="220" y="203" width="48" height="16" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
-            <text id="catSpeech" x="244" y="214" fill="#92400e" font-size="9" font-weight="700" text-anchor="middle">야옹~ 🐾</text>
-          </g>
+          <!-- Character: Fluffy Peach Muse -->
+          <ellipse cx="384" cy="351" rx="18" ry="22" fill="#f3d5c0" stroke="#b98a6d" stroke-width="1.8"/>
+          <ellipse cx="384" cy="339" rx="11" ry="8" fill="#fce7d6"/>
+          <circle cx="380" cy="338" r="1.8" fill="#3e2723"/>
+          <circle cx="388" cy="338" r="1.8" fill="#3e2723"/>
+          <path d="M382,342 Q384,344 386,342" stroke="#3e2723" stroke-width="1.4" fill="none"/>
+          <!-- Front Desk -->
+          <polygon points="344,376 384,356 420,374 380,394" fill="#d8ab7a" stroke="#9b6d41" stroke-width="1.8"/>
+          <polygon points="344,376 380,394 380,404 344,386" fill="#b98756"/>
+          <polygon points="380,394 420,374 420,384 380,404" fill="#a27244"/>
+          <polygon points="366,371 384,362 384,349 366,358" fill="#1e293b"/>
+          <!-- Label & Status -->
+          <rect x="358" y="294" width="44" height="21" rx="10.5" fill="#ffffff" stroke="#d6cfc2" stroke-width="1.3"/>
+          <text x="380" y="309" fill="#1c1b18" font-size="11.5" font-weight="800" text-anchor="middle">뮤즈</text>
+          <rect class="crew-pill-bg" data-crew="muse" x="405" y="295" width="34" height="19" rx="9.5" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+          <text class="crew-pill-txt" data-crew="muse" x="422" y="308.5" fill="#166534" font-size="9.5" font-weight="700" text-anchor="middle">활성</text>
         </g>
 
-        <g class="pet-dog" id="petDog" tabindex="0">
-          <ellipse cx="390" cy="264" rx="16" ry="5" fill="rgba(69,39,15,0.2)"/>
-          <path class="dog-tail" d="M403,254 Q416,245 413,233" fill="none" stroke="#fef3c7" stroke-width="5.5" stroke-linecap="round"/>
-          <path class="dog-tail" d="M403,254 Q416,245 413,233" fill="none" stroke="#d97706" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
-          <ellipse cx="390" cy="252" rx="14" ry="11.5" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
-          <path d="M379,244 Q388,248 397,244" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="388" cy="248" r="2.6" fill="#fbbf24" stroke="#b45309" stroke-width="0.9"/>
-          <circle cx="386" cy="235" r="11.5" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
-          <g class="dog-ear">
-            <ellipse cx="376" cy="230" rx="4" ry="7" fill="#fde68a" stroke="#b45309" stroke-width="1.4" transform="rotate(-18 376 230)"/>
-            <ellipse cx="396" cy="230" rx="4" ry="7" fill="#fde68a" stroke="#b45309" stroke-width="1.4" transform="rotate(18 396 230)"/>
-          </g>
-          <g class="momo-eye-blink">
-            <circle cx="382" cy="234" r="2" fill="#0f172a"/>
-            <circle cx="381.4" cy="233.3" r="0.7" fill="#ffffff"/>
-            <circle cx="390" cy="234" r="2" fill="#0f172a"/>
-            <circle cx="389.4" cy="233.3" r="0.7" fill="#ffffff"/>
-          </g>
-          <ellipse cx="386" cy="237.5" rx="2.4" ry="1.7" fill="#0f172a"/>
-          <path d="M383.5,240 Q386,242 388.5,240" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round"/>
-          <ellipse cx="386" cy="242.5" rx="2" ry="2.6" fill="#fb7185"/>
-          <ellipse cx="382" cy="262" rx="3.6" ry="2.3" fill="#fef3c7" stroke="#b45309" stroke-width="1.1"/>
-          <ellipse cx="392" cy="262" rx="3.6" ry="2.3" fill="#fef3c7" stroke="#b45309" stroke-width="1.1"/>
-          <g id="dogBubble" opacity="0.95">
-            <rect x="364" y="200" width="48" height="16" rx="8" fill="#fff1f2" stroke="#fb7185" stroke-width="1.2"/>
-            <text id="dogSpeech" x="388" y="211" fill="#be123c" font-size="9" font-weight="700" text-anchor="middle">멍멍! 🦴</text>
-          </g>
+        <!-- DESK 9: 보이 (자동화 로봇) -->
+        <g class="iso-hotspot" data-zone="schedule" tabindex="0">
+          <!-- Cute Robot -->
+          <rect x="466" y="314" width="24" height="20" rx="5" fill="#709487" stroke="#3d5a50" stroke-width="1.6"/>
+          <rect x="470" y="318" width="16" height="10" rx="2.5" fill="#ffffff"/>
+          <circle cx="475" cy="323" r="1.8" fill="#1e293b"/>
+          <circle cx="481" cy="323" r="1.8" fill="#1e293b"/>
+          <rect x="468" y="336" width="20" height="17" rx="4" fill="#82a699" stroke="#3d5a50" stroke-width="1.5"/>
+          <circle cx="478" cy="344" r="3.5" fill="#e2e8f0"/>
+          <!-- Label & Status -->
+          <rect x="464" y="280" width="36" height="20" rx="10" fill="#ffffff" stroke="#d6cfc2" stroke-width="1.2"/>
+          <text x="482" y="294" fill="#1c1b18" font-size="11" font-weight="800" text-anchor="middle">보이</text>
+          <rect class="crew-pill-bg" data-crew="boi" x="503" y="281" width="34" height="18" rx="9" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1"/>
+          <text class="crew-pill-txt" data-crew="boi" x="520" y="294" fill="#3730a3" font-size="9.5" font-weight="700" text-anchor="middle">외근</text>
         </g>
       </svg>
     </div>
 
     <div class="zone-banner">
       <div class="zone-text" id="zoneText">
-        <strong>📅 일정</strong> · 가장 가까운 주요 일정은 <strong>12월 15일(D-7)</strong>이에요. 매일 8개 정기 알림도 돌고 있어요.
+        <strong>✨ 뮤즈 호환</strong> · 모모 비서실과 <strong>뮤즈(Muse)</strong>가 연동되어 9명의 크루가 일하고 있어요. 캐릭터를 누르면 담당 업무를 보고 상태도 바꿀 수 있어요.
       </div>
-      <button class="zone-go" id="zoneGoBtn" type="button">자세히 보기</button>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="zone-go" id="toggleCrewBtn" type="button" style="background:#059669;">상태 전환</button>
+        <button class="zone-go" id="zoneGoBtn" type="button">자세히 보기</button>
+      </div>
     </div>
   </div>
 
   <!-- 4 Summary KPIs -->
   <div class="kpi-grid">
     <button class="kpi-card" type="button" data-go="schedule">
-      <div class="kpi-label"><span>📅 다가오는 일정</span><span>D-7</span></div>
+      <div class="kpi-label"><span>📅 다가오는 일정</span><span>D-5</span></div>
       <div class="kpi-val">12/15 주요 일정</div>
       <div class="kpi-sub">이틀 전 오전 9시 사전 알림</div>
     </button>
@@ -725,7 +834,7 @@
       <div class="kpi-sub">모모 채팅으로 운송장 전달</div>
     </button>
     <button class="kpi-card" type="button" data-go="deadline">
-      <div class="kpi-label"><span>⏰ 가까운 마감</span><span>D-4</span></div>
+      <div class="kpi-label"><span>⏰ 가까운 마감</span><span>D-2</span></div>
       <div class="kpi-val">12/12 퀴즈 마감</div>
       <div class="kpi-sub">응모 완료 · 12/28 발표 확인</div>
     </button>
@@ -761,7 +870,7 @@
             <div class="row-name">🕯️ 12월 주요 가족 일정</div>
             <div class="row-desc">2026-12-15 (화) · 이틀 전 12/13 09:00 알림</div>
           </div>
-          <span class="dday urgent">D-7</span>
+          <span class="dday urgent">D-5</span>
         </div>
         <div class="row-item">
           <div class="row-main">
@@ -843,7 +952,7 @@
             <div class="row-name">🕯️ 12월 주요 가족 일정</div>
             <div class="row-desc">2026-12-15 (화) · 매년 반복 · 이틀 전 오전 9시 알림</div>
           </div>
-          <span class="dday urgent">D-7</span>
+          <span class="dday urgent">D-5</span>
         </div>
         <div class="row-item">
           <div class="row-main">
@@ -1226,25 +1335,63 @@
 
 <script>
   const zoneInfo = {
+    all: {
+      crew: null,
+      html: "<strong>👑 보스(청파님)</strong> · 비서실 전체 현황과 <strong>한눈에 보기</strong> 대시보드예요.",
+      tab: "all"
+    },
+    muse: {
+      crew: "muse",
+      html: "<strong>✨ 뮤즈 (Muse 호환)</strong> · 창작·이미지·대시보드 호환 에이전트가 <strong>활성</strong> 상태로 연동 중이에요.",
+      tab: "interest"
+    },
     schedule: {
-      html: "<strong>📅 일정</strong> · 가장 가까운 주요 일정은 <strong>12월 15일(D-7)</strong>이에요. 매일 8개 정기 알림도 돌고 있어요.",
+      crew: "sarang",
+      html: "<strong>📅 사랑이 · 보이 (일정)</strong> · 가장 가까운 일정은 <strong>12월 15일 아버지 기일(D-5)</strong>이에요. 매일 8개 정기 알림도 돌고 있어요.",
       tab: "schedule"
     },
     parcel: {
-      html: "<strong>📦 택배</strong> · 현재 추적 중인 택배는 <strong>0건</strong>이에요. 운송장 번호를 주시면 도착까지 챙겨드려요.",
+      crew: "tae",
+      html: "<strong>📦 태 (택배)</strong> · 현재 추적 중인 택배는 <strong>0건</strong>이에요. 운송장 번호를 주시면 도착까지 챙겨드려요.",
       tab: "parcel"
     },
     deadline: {
-      html: "<strong>⏰ 마감</strong> · <strong>12월 12일 퀴즈(응모 완료)</strong>와 <strong>12월 31일 연말 혜택</strong> 마감이 있어요.",
+      crew: "cha",
+      html: "<strong>⏰ 차 (마감)</strong> · <strong>12월 12일 청정하남 퀴즈(D-2)</strong>와 <strong>12월 31일 연말 혜택</strong> 마감이 있어요.",
       tab: "deadline"
     },
     interest: {
-      html: "<strong>⭐ 관심사</strong> · 프로야구 소식, 동네 생활 정보, 건강 식단과 주말 추천을 챙기고 있어요.",
+      crew: "jip",
+      html: "<strong>⭐ 집 (관심사·동네)</strong> · 수성구 동네 소식, 식단·안주 취향, 야구 소식을 챙기고 있어요.",
       tab: "interest"
+    },
+    paper: {
+      crew: "momo",
+      html: "<strong>📰 모모 (뉴스·신문)</strong> · 매일 아침 7시 50분 조간 브리핑과 매시간 주요 속보를 전해드려요.",
+      tab: "paper"
+    },
+    sns: {
+      crew: "ins",
+      html: "<strong>📱 인스 (스레드·인스타)</strong> · 요즘 뜨는 스레드·인스타 화제와 바로가기를 모아 뒀어요.",
+      tab: "sns"
     }
   };
 
-  let currentZone = "schedule";
+  let currentZone = "muse";
+  const crewStates = JSON.parse(localStorage.getItem("momo_office_muse_states") || "{}");
+
+  function applyCrewPill(crewId, state) {
+    const bg = document.querySelector(`.crew-pill-bg[data-crew="${crewId}"]`);
+    const txt = document.querySelector(`.crew-pill-txt[data-crew="${crewId}"]`);
+    if (!bg || !txt) return;
+    const isActive = state !== "외근";
+    txt.textContent = isActive ? "활성" : "외근";
+    bg.setAttribute("fill", isActive ? "#dcfce7" : "#e0e7ff");
+    bg.setAttribute("stroke", isActive ? "#86efac" : "#a5b4fc");
+    txt.setAttribute("fill", isActive ? "#166534" : "#3730a3");
+  }
+
+  Object.entries(crewStates).forEach(([id, st]) => applyCrewPill(id, st));
 
   function setTab(target) {
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
@@ -1268,47 +1415,38 @@
       currentZone = key;
       document.querySelectorAll(".iso-hotspot").forEach(z => z.classList.remove("active-zone"));
       zone.classList.add("active-zone");
-      document.getElementById("zoneText").innerHTML = zoneInfo[key].html;
+      const info = zoneInfo[key] || zoneInfo.muse;
+      document.getElementById("zoneText").innerHTML = info.html;
     });
   });
 
   document.getElementById("zoneGoBtn").addEventListener("click", () => {
-    setTab(zoneInfo[currentZone].tab);
+    const info = zoneInfo[currentZone] || zoneInfo.muse;
+    setTab(info.tab);
   });
 
-  const momoLines = [
-    "모모 열일 중! ✨",
-    "오늘도 화이팅! 💙",
-    "일정 딱 챙겼어요!",
-    "비 오니 우산 챙기세요 ☔",
-    "필요한 일 말씀해요!"
-  ];
-  let momoIdx = 0;
-  const momoMascot = document.getElementById("momoMascot");
-  if (momoMascot) {
-    momoMascot.addEventListener("click", () => {
-      momoIdx = (momoIdx + 1) % momoLines.length;
-      document.getElementById("momoSpeech").textContent = momoLines[momoIdx];
-    });
-  }
+  document.getElementById("toggleCrewBtn").addEventListener("click", () => {
+    const info = zoneInfo[currentZone];
+    const crewId = (info && info.crew) ? info.crew : "muse";
+    const txt = document.querySelector(`.crew-pill-txt[data-crew="${crewId}"]`);
+    const next = (txt && txt.textContent === "활성") ? "외근" : "활성";
+    crewStates[crewId] = next;
+    applyCrewPill(crewId, next);
+    localStorage.setItem("momo_office_muse_states", JSON.stringify(crewStates));
+  });
 
-  const catLines = ["야옹~ 🐾", "골골골~ 💤", "온돌 따뜻해 ☀️", "생선 있나요? 🐟"];
-  let catIdx = 0;
-  const petCat = document.getElementById("petCat");
-  if (petCat) {
-    petCat.addEventListener("click", () => {
-      catIdx = (catIdx + 1) % catLines.length;
-      document.getElementById("catSpeech").textContent = catLines[catIdx];
-    });
-  }
-
-  const dogLines = ["멍멍! 🦴", "놀자~! 🐾", "꼬리 살랑~ ✨", "산책 가요! 🌳"];
-  let dogIdx = 0;
-  const petDog = document.getElementById("petDog");
-  if (petDog) {
-    petDog.addEventListener("click", () => {
-      dogIdx = (dogIdx + 1) % dogLines.length;
-      document.getElementById("dogSpeech").textContent = dogLines[dogIdx];
+  const museModeBtn = document.getElementById("museModeBtn");
+  if (museModeBtn) {
+    let museOn = localStorage.getItem("momo_office_muse_compat") !== "off";
+    const renderMuseBtn = () => {
+      museModeBtn.textContent = museOn ? "✨ 뮤즈 호환 ON" : "뮤즈 호환 OFF";
+      museModeBtn.style.opacity = museOn ? "1" : "0.65";
+    };
+    renderMuseBtn();
+    museModeBtn.addEventListener("click", () => {
+      museOn = !museOn;
+      localStorage.setItem("momo_office_muse_compat", museOn ? "on" : "off");
+      renderMuseBtn();
     });
   }
 
@@ -1319,7 +1457,9 @@
 
   const memoBox = document.getElementById("memoBox");
   const savedBadge = document.getElementById("memoSaved");
-  const defaultMemo = "- 안 쓰는 사이트 정리하기\n- 구매 후기 적립 챙기기\n- 연말 혜택 마감 확인하기";
+  const defaultMemo = "- 안 쓰는 사이트 탈퇴하기
+- 네이버·쿠팡 구매 후기 챙기기
+- 수성구보건소 당뇨 검사 시간 확인하기";
   const existingMemo = localStorage.getItem("momo_office_memo");
   memoBox.value = existingMemo !== null ? existingMemo : defaultMemo;
 
