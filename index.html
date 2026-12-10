@@ -1437,9 +1437,7 @@
 
   const memoBox = document.getElementById("memoBox");
   const savedBadge = document.getElementById("memoSaved");
-  const defaultMemo = "- 안 쓰는 사이트 탈퇴하기
-- 네이버·쿠팡 구매 후기 챙기기
-- 수성구보건소 당뇨 검사 시간 확인하기";
+  const defaultMemo = "- 안 쓰는 사이트 탈퇴하기\n- 네이버·쿠팡 구매 후기 챙기기\n- 수성구보건소 당뇨 검사 시간 확인하기";
   const existingMemo = localStorage.getItem("momo_office_memo");
   memoBox.value = existingMemo !== null ? existingMemo : defaultMemo;
 
