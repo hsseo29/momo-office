@@ -336,18 +336,19 @@
   .tabs-wrap::-webkit-scrollbar { display: none; }
 
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(64px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     background: var(--tab-bg);
     padding: 4px;
     border-radius: 14px;
-    gap: 3px;
+    gap: 4px;
   }
 
   .tab {
     border: none;
     background: transparent;
-    padding: 9px 6px;
+    padding: 9px 10px;
+    flex: 1 1 auto;
     border-radius: 10px;
     font-family: inherit;
     font-size: 13px;
@@ -1155,50 +1156,29 @@
     <div class="card">
       <div class="card-head">
         <div class="card-title">📰 오늘의 조간 1면 톱기사</div>
-        <span class="badge b-sky">12/8 화</span>
+        <span class="badge b-sky">12/10 목</span>
       </div>
       <div class="row-list">
         <div class="row-item">
           <div class="row-main">
-            <div class="row-name">조선일보</div>
-            <div class="row-desc">해킹 한 번에… 제조업 '셧다운 공포'</div>
-          </div>
-          <span class="dday">조간</span>
-        </div>
-        <div class="row-item">
-          <div class="row-main">
-            <div class="row-name">중앙일보</div>
-            <div class="row-desc">대해킹 시대, LG엔솔도 멈췄다</div>
-          </div>
-          <span class="dday">조간</span>
-        </div>
-        <div class="row-item">
-          <div class="row-main">
-            <div class="row-name">동아일보</div>
-            <div class="row-desc">사이버 테러, 대기업 공장까지 멈춰세웠다</div>
+            <div class="row-name">경향 · 동아 · 서울신문</div>
+            <div class="row-desc">조희대 대법원장 탄핵안 이르면 오늘 표결…헌정 첫 '탄핵심판' 초읽기</div>
           </div>
           <span class="dday">조간</span>
         </div>
         <div class="row-item">
           <div class="row-main">
             <div class="row-name">매일경제 · 한국경제</div>
-            <div class="row-desc">사이버 테러에… LG엔솔 全공장 멈췄다 / 사이버 공격 한방에 멈춘 '배터리 심장'</div>
+            <div class="row-desc">미 연준 금리 0.25%p 인상·내년 추가 인상 시사 / 반도체 반등에 코스피 상승 출발 전망</div>
           </div>
           <span class="dday">경제</span>
         </div>
         <div class="row-item">
           <div class="row-main">
-            <div class="row-name">한겨레 · 경향신문</div>
-            <div class="row-desc">국가핵심기술 기업도 사이버 공격에 올스톱 / 한준호 논란 뒤엔 '학벌통' 앓는 사회</div>
+            <div class="row-name">전국 주요 조간 공통</div>
+            <div class="row-desc">철도 노사 밤샘 막판 교섭 잠정 합의…오늘 총파업 유보, KTX·대경선·전철 정상 운행</div>
           </div>
-          <span class="dday">조간</span>
-        </div>
-        <div class="row-item">
-          <div class="row-main">
-            <div class="row-name">매일신문</div>
-            <div class="row-desc">LG엔솔도 뚫렸다, K-산업 '해킹 공포'</div>
-          </div>
-          <span class="dday">지역</span>
+          <span class="dday">사회</span>
         </div>
       </div>
     </div>
@@ -1253,8 +1233,8 @@
         </div>
         <div class="row-item">
           <div class="row-main">
-            <div class="row-name"><a href="https://www.yna.co.kr/view/AKR20261208018200011" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">연합뉴스 전국 조간 톱뉴스 ↗</a> · <a href="https://www.yna.co.kr/view/AKR20261208018500011" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">사설 모음 ↗</a></div>
-            <div class="row-desc">매일 아침 전국 주요 신문 1면 톱기사·사설 한눈에 보기(무료)</div>
+            <div class="row-name"><a href="https://www.yna.co.kr/view/AKR20261210026100011" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:none;">연합뉴스 전국 조간 톱뉴스 ↗</a></div>
+            <div class="row-desc">오늘(12/10) 전국 주요 신문 1면 톱기사 한눈에 보기(무료)</div>
           </div>
           <span class="dday done">무료</span>
         </div>
